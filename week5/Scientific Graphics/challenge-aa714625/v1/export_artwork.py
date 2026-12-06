@@ -356,14 +356,12 @@ def _eps_to_cmyk(path, worklog):
         os.replace(tmp_eps, path)
         # eps2write inflates the BoundingBox; restore the true physical box
         # measured from the intermediate CMYK PDF so the size stays on-spec.
-        try:
-            from pypdf import PdfReader
-            box = PdfReader(tmp_pdf).pages[0].mediabox
-            w_pt, h_pt = float(box.width), float(box.height)
-            _rewrite_eps_bbox(path, w_pt, h_pt)
-            worklog.append(f"BoundingBox restored to {w_pt:.2f}x{h_pt:.2f}pt from CMYK PDF")
-        except Exception as e:
-            worklog.append(f"could not restore BoundingBox: {e}")
+        size = _pdf_page_size_pt(tmp_pdf)
+        if size:
+            _rewrite_eps_bbox(path, size[0], size[1])
+            worklog.append(f"BoundingBox restored to {size[0]:.2f}x{size[1]:.2f}pt from CMYK PDF")
+        else:
+            worklog.append("could not read intermediate PDF size; BoundingBox left as eps2write wrote it")
         worklog.append("EPS converted to CMYK via CMYK PDF + eps2write")
         ok = True
     else:
@@ -373,6 +371,23 @@ def _eps_to_cmyk(path, worklog):
         if os.path.exists(f):
             os.remove(f)
     return ok
+
+
+def _pdf_page_size_pt(path):
+    """(width_pt, height_pt) of page 1, via pypdf or poppler pdfinfo."""
+    try:
+        from pypdf import PdfReader
+        box = PdfReader(path).pages[0].mediabox
+        return float(box.width), float(box.height)
+    except Exception:
+        pass
+    if shutil.which("pdfinfo"):
+        proc = subprocess.run(["pdfinfo", path], capture_output=True, text=True)
+        if proc.returncode == 0:
+            m = re.search(r"Page size:\s*([\d.]+)\s*x\s*([\d.]+)\s*pts", proc.stdout)
+            if m:
+                return float(m.group(1)), float(m.group(2))
+    return None
 
 
 def _rewrite_eps_bbox(path, w_pt, h_pt):
@@ -405,18 +420,43 @@ def measure_tiff(path):
 
 
 def measure_pdf(path):
-    from pypdf import PdfReader
-    reader = PdfReader(path)
-    page = reader.pages[0]
-    box = page.mediabox
-    width_mm = float(box.width) / PT_PER_INCH * MM_PER_INCH
-    height_mm = float(box.height) / PT_PER_INCH * MM_PER_INCH
-    fonts = _pdf_fonts(path)
-    text = _pdftotext(path)
-    colorspace = _pdf_colorspace(reader)
-    return {"pages": len(reader.pages), "width_mm": width_mm, "height_mm": height_mm,
-            "fonts": fonts, "text_chars": len(text), "color_mode": colorspace,
-            "bytes": os.path.getsize(path), "readable": True}
+    """Measure a PDF, degrading gracefully when pypdf is unavailable."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return _measure_pdf_poppler(path)
+    try:
+        reader = PdfReader(path)
+        page = reader.pages[0]
+        box = page.mediabox
+        width_mm = float(box.width) / PT_PER_INCH * MM_PER_INCH
+        height_mm = float(box.height) / PT_PER_INCH * MM_PER_INCH
+        fonts = _pdf_fonts(path)
+        text = _pdftotext(path)
+        colorspace = _pdf_colorspace(reader)
+        return {"pages": len(reader.pages), "width_mm": width_mm, "height_mm": height_mm,
+                "fonts": fonts, "text_chars": len(text), "color_mode": colorspace,
+                "bytes": os.path.getsize(path), "readable": True}
+    except Exception:
+        return _measure_pdf_poppler(path)
+
+
+def _measure_pdf_poppler(path):
+    """Fallback PDF measurement using poppler (pdfinfo/pdffonts/pdftotext)."""
+    out = {"readable": os.path.exists(path), "bytes": os.path.getsize(path),
+           "width_mm": None, "height_mm": None, "pages": None,
+           "color_mode": None, "fonts": _pdf_fonts(path), "text_chars": len(_pdftotext(path))}
+    if shutil.which("pdfinfo"):
+        proc = subprocess.run(["pdfinfo", path], capture_output=True, text=True)
+        if proc.returncode == 0:
+            m = re.search(r"Page size:\s*([\d.]+)\s*x\s*([\d.]+)\s*pts", proc.stdout)
+            if m:
+                out["width_mm"] = float(m.group(1)) / PT_PER_INCH * MM_PER_INCH
+                out["height_mm"] = float(m.group(2)) / PT_PER_INCH * MM_PER_INCH
+            mp = re.search(r"Pages:\s*(\d+)", proc.stdout)
+            if mp:
+                out["pages"] = int(mp.group(1))
+    return out
 
 
 def _pdf_fonts(path):
@@ -610,11 +650,16 @@ def run_preflight(req, path, fig, min_lw_pt, clip_problems, worklog):
     passes = [c["pass"] for c in checks]
     hard_fail = any(p is False for p in passes)
     all_pass = (not hard_fail) and all(p is True for p in passes if p is not None) and any(p is True for p in passes)
+    # flat per-metric view as well, so a verifier can read either the "checks"
+    # list or a metric-keyed mapping
+    flat = {c["name"]: {"required": c["required"], "measured": c["measured"], "pass": c["pass"]}
+            for c in checks}
     return {
         "file": os.path.basename(path),
         "format": fmt,
-        "checks": checks,
         "all_pass": bool(all_pass),
+        "checks": checks,
+        "results": flat,
         "measured_summary": {k: v for k, v in m.items() if k != "fonts"},
         "uncertain_checks": [c["name"] for c in checks if c["pass"] is None],
         "worklog": worklog,
@@ -716,7 +761,21 @@ def main(argv=None):
         _write_failure(args.output_dir, req, f"export failed: {e}", worklog)
         return 2
 
-    preflight, measured = run_preflight(req, out_path, fig, min_lw, clip_problems, worklog)
+    try:
+        preflight, measured = run_preflight(req, out_path, fig, min_lw, clip_problems, worklog)
+    except Exception as e:
+        # never crash without producing evidence: degrade to an honest failure report
+        worklog.append(f"preflight measurement raised: {e}")
+        uncertainty.append(f"preflight measurement could not complete: {e}")
+        measured = {"bytes": os.path.getsize(out_path) if os.path.exists(out_path) else None}
+        preflight = {
+            "file": os.path.basename(out_path), "format": req["format"], "all_pass": False,
+            "checks": [{"name": "preflight", "required": "measurement completed",
+                        "measured": str(e), "pass": False}],
+            "results": {}, "measured_summary": measured,
+            "uncertain_checks": ["all"], "worklog": worklog,
+        }
+        status = "partial"
     if preflight["uncertain_checks"]:
         uncertainty.append("checks not measurable here: " + ", ".join(preflight["uncertain_checks"]))
     if not preflight["all_pass"]:
