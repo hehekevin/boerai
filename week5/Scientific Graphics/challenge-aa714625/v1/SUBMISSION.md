@@ -36,5 +36,7 @@
 * **字体与压缩**：PDF 用 `pdffonts` 实测字体 `emb=yes`；TIFF `compression` 实测为 `tiff_lzw`。
 * **可读与完整性**：PDF/EPS 用 ghostscript 真实渲染成功且位图非空白；`tight_layout` 后正常图不报裁切，故意把文本放到画布外的案例被 `no_clipped_text=False` 检出。
 * **诚实性**：故意把文件大小上限设为 30 KB 时，`max_file_size_bytes` 判 False、`all_pass=False`；无法实测的项（如某些透明度核验）标 `pass=null` 并写入 `uncertainty`，没有冒充通过。
+* **不同图稿与尺寸**：双栏 180 mm 折线图、带中文标签的柱状图均真实导出并通过预检；中文标签未出现方框。
+* **误报修正（实测发现）**：初版把 PDF 文本里的字母（如 "kinetics" 的 k）误判为 CMYK 操作符，已改为按"数值前缀 + 操作符"识别；初版把 matplotlib 视域外、实际不渲染的刻度标签误报为裁切，已改为只检查内容性文本（轴标签/标题/注释/图例）。修正后正常图不再误判，故意超界的注释仍被检出。
 
 **仍会失败或有限制的情况**：物理尺寸存在亚毫米取整误差（容差 0.6 mm）；EPS 的字体嵌入与透明度在不渲染时无法完全核验，已如实标注；线宽取图稿 artist 声明值而非逐像素测量；ghostscript 或 `pdffonts` 缺失的环境，相应检查降级为 `pass=null` 而非判过。以上均写入 `SKILL.md` 的"限制"。

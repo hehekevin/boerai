@@ -156,16 +156,29 @@ def figure_min_line_width_pt(fig) -> float | None:
 
 
 def figure_outside_artists(fig):
-    """Text/artist labels whose layout bbox extends past the figure canvas.
+    """Content text (axis labels, titles, annotations, legends) whose layout
+    bbox extends past the figure canvas -- i.e. text that would really be
+    clipped at the edge.
 
-    Used to detect content that would be clipped at the canvas edge."""
+    Tick labels are skipped on purpose: matplotlib auto-generates tick labels
+    for positions outside the view that are never rendered, so they must not be
+    reported as clipped content."""
     import matplotlib
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     fw, fh = fig.get_size_inches() * fig.dpi
+    skip = set()
+    for ax in fig.axes:
+        for lbl in list(ax.xaxis.get_ticklabels()) + list(ax.yaxis.get_ticklabels()):
+            skip.add(id(lbl))
+        for ax2 in (ax.xaxis, ax.yaxis):
+            try:
+                skip.add(id(ax2.get_offset_text()))
+            except Exception:
+                pass
     problems = []
     for artist in fig.findobj():
-        if not artist.get_visible():
+        if not artist.get_visible() or id(artist) in skip:
             continue
         if isinstance(artist, matplotlib.text.Text):
             try:
@@ -439,17 +452,20 @@ def _pdftotext(path):
 def _pdf_colorspace(reader):
     """Detect the colour operators actually used in the page content stream.
 
-    CMYK (k/K) wins over RGB (rg/RG), which wins over gray (g/G): a coloured
-    figure that also contains a gray rule is still RGB, not gray."""
+    Colour operators are matched *with their numeric operands* (``c c c c k``,
+    ``r g b rg``, ``v g``) so that letters inside encoded text (e.g. the "k" in
+    "kinetics") are never mistaken for an operator.  CMYK wins over RGB, which
+    wins over gray: a coloured figure with a gray rule is still RGB."""
     try:
         page = reader.pages[0]
         contents = page.get_contents()
         data = contents.get_data() if contents is not None else b""
-        if re.search(rb"(?<![A-Za-z])[kK](?![A-Za-z])", data) or b"/DeviceCMYK" in data:
+        num = rb"\d*\.?\d+"
+        if re.search(rb"(?:" + num + rb"\s+){4}[kK](?![A-Za-z])", data) or b"/DeviceCMYK" in data:
             return "CMYK"
-        if re.search(rb"(?<![A-Za-z])[rR][gG](?![A-Za-z])", data) or b"/DeviceRGB" in data:
+        if re.search(rb"(?:" + num + rb"\s+){3}[rR][gG](?![A-Za-z])", data) or b"/DeviceRGB" in data:
             return "RGB"
-        if re.search(rb"(?<![A-Za-z])[gG](?![A-Za-z])", data) or b"/DeviceGray" in data:
+        if re.search(rb"(?:" + num + rb"\s+){1}[gG](?![A-Za-z])", data) or b"/DeviceGray" in data:
             return "Gray"
     except Exception:
         pass

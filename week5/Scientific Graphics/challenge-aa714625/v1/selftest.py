@@ -134,7 +134,7 @@ def main():
                  "def make_figure():\n"
                  "    fig, ax = plt.subplots(figsize=(3.35,2.6))\n"
                  "    ax.bar([0,1],[1.0,0.5])\n"
-                 "    ax.text(1.05,1.02,'text that runs off the canvas edge',"
+                 "    ax.text(1.25,1.05,'long annotation text placed clearly off the canvas',"
                  "transform=ax.transAxes,clip_on=False,fontsize=10)\n"
                  "    return fig\n")
     req = {"file_name": "p_clip", "format": "pdf", "width_mm": 85, "height_mm": 66}
