@@ -1,0 +1,10 @@
+{
+ "case_id": "demo-tiff",
+ "file_name": "demo_artwork",
+ "format": "tiff",
+ "width_mm": 85,
+ "height_mm": 66,
+ "dpi": 600,
+ "color_mode": "RGB",
+ "compression": "lzw"
+}

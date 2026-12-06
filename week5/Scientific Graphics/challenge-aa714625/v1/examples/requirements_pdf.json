@@ -1,0 +1,9 @@
+{
+ "case_id": "demo-pdf",
+ "file_name": "demo_artwork",
+ "format": "pdf",
+ "width_mm": 85,
+ "height_mm": 66,
+ "embed_fonts": true,
+ "color_mode": "RGB"
+}
