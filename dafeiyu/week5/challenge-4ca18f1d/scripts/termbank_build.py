@@ -72,11 +72,43 @@ def build(inputs, existing=None):
             "schema": "termbank/v1 (term_zh,term_en,domain,type,definition,source,evidence,status)"}
 
 
+def validate(bank):
+    """自校验：证据完整性 / 统计一致性 / 冲突可处理。"""
+    errs, warns = [], []
+    terms = bank.get("terms", [])
+    for t in terms:
+        st = t.get("status")
+        ev = t.get("evidence") or []
+        if st != "pending":
+            if not ev:
+                errs.append(f"{t.get('term_en')}: status={st} 但无 evidence")
+            else:
+                for e in ev:
+                    if not all(k in e for k in ("paper", "para", "excerpt")):
+                        errs.append(f"{t.get('term_en')}: evidence 缺 paper/para/excerpt")
+                    elif not str(e.get("excerpt", "")).strip():
+                        errs.append(f"{t.get('term_en')}: excerpt 为空")
+    st = bank.get("stats", {})
+    calc_total = len(terms)
+    if st.get("n_total") != calc_total:
+        errs.append(f"stats.n_total={st.get('n_total')} 与条目数 {calc_total} 不一致")
+    for key in ("existing", "new", "updated", "pending"):
+        calc = sum(1 for t in terms if t.get("status") == key)
+        if st.get(key) != calc:
+            errs.append(f"stats.{key}={st.get(key)} 与实际 {calc} 不一致")
+    for c in bank.get("conflicts", []):
+        if not (c.get("term_en") and c.get("existing_zh") and c.get("new_zh")):
+            warns.append(f"conflicts 条目字段不全: {c}")
+    return {"ok": not errs, "errors": errs[:20], "warnings": warns[:10],
+            "checks": ["evidence_complete", "stats_consistent", "conflicts_actionable"]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True)
     ap.add_argument("--existing")
     ap.add_argument("--out", default=".")
+    ap.add_argument("--validate", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     inputs = json.load(open(a.input, encoding="utf-8"))
@@ -84,6 +116,11 @@ def main():
     bank = build(inputs, existing)
     json.dump(bank, open(os.path.join(a.out, "termbank.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
+    if a.validate:
+        v = validate(bank)
+        json.dump(v, open(os.path.join(a.out, "validate_report.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        print(json.dumps({"validate_ok": v["ok"], "errors": len(v["errors"])}, ensure_ascii=False))
     # CSV export (text only, no xlsx)
     import csv
     with open(os.path.join(a.out, "termbank.csv"), "w", encoding="utf-8", newline="") as f:
