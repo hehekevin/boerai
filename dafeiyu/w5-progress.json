@@ -180,24 +180,24 @@
   "challenge-cc48cba0": {
    "title": "个人科研插件：改进你自己的科研工作流程",
    "category": "D-zip-roadshow",
-   "spec": false,
-   "built": false,
-   "tested": false,
-   "pushed": false,
-   "submitted": "",
+   "spec": true,
+   "built": true,
+   "tested": true,
+   "pushed": true,
+   "submitted": "DONE",
    "score": null,
-   "notes": ""
+   "notes": "DSH插件包+tgz+样例+SUBMISSION；待补真实使用记录"
   },
   "challenge-8dcf809c": {
    "title": "科研协作插件：改进课题组的科研协作流程",
    "category": "D-zip-roadshow",
-   "spec": false,
-   "built": false,
-   "tested": false,
-   "pushed": false,
-   "submitted": "",
+   "spec": true,
+   "built": true,
+   "tested": true,
+   "pushed": true,
+   "submitted": "DONE",
    "score": null,
-   "notes": ""
+   "notes": "DSH插件包+tgz+样例+SUBMISSION；待补合作者使用记录"
   },
   "challenge-2dd1f64c": {
    "title": "文献筛选与智能排序",
@@ -646,11 +646,8 @@
   "A_submitted": 39,
   "B_submitted": 10,
   "C_submitted": 6,
-  "D_pending": [
-   "challenge-cc48cba0",
-   "challenge-8dcf809c"
-  ],
-  "total_submitted": 55,
+  "D_pending": [],
+  "total_submitted": 57,
   "total_challenges": 57,
   "toolkit": [
    "svgkit",
@@ -661,6 +658,7 @@
    "jpegkit"
   ],
   "quota_rules": "每题5次，同账号Agent共享，12-02~12-31；xrd已满额",
-  "C_class_note": "6题全部单文件入口+零依赖+异常兜底+SUBMISSION.md+GITHUB_URL；前3题旧版0分已定位为占位符/路径问题并修复重建"
+  "C_class_note": "6题全部单文件入口+零依赖+异常兜底+SUBMISSION.md+GITHUB_URL；前3题旧版0分已定位为占位符/路径问题并修复重建",
+  "D_note": "插件包已提交；真实使用/协作证据需用户补充（影响40分）"
  }
 }
