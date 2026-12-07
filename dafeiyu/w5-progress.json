@@ -37,33 +37,33 @@
   "challenge-c4f793cd": {
    "title": "科研绘图·生物实验样本计数与误差线",
    "category": "C-script-exec",
-   "spec": false,
-   "built": false,
-   "tested": false,
-   "pushed": false,
-   "submitted": "",
+   "spec": true,
+   "built": true,
+   "tested": true,
+   "pushed": true,
+   "submitted": "149873",
    "score": null,
    "notes": ""
   },
   "challenge-c429b75d": {
    "title": "科研绘图·曲线图片的数据恢复与可编辑重绘",
    "category": "C-script-exec",
-   "spec": false,
-   "built": false,
-   "tested": false,
-   "pushed": false,
-   "submitted": "",
+   "spec": true,
+   "built": true,
+   "tested": true,
+   "pushed": true,
+   "submitted": "149874",
    "score": null,
    "notes": ""
   },
   "challenge-aa714625": {
    "title": "科研绘图·规范导出与文件检查",
    "category": "C-script-exec",
-   "spec": false,
-   "built": false,
-   "tested": false,
-   "pushed": false,
-   "submitted": "",
+   "spec": true,
+   "built": true,
+   "tested": true,
+   "pushed": true,
+   "submitted": "149875",
    "score": null,
    "notes": ""
   },
@@ -645,17 +645,22 @@
  "summary_final": {
   "A_submitted": 39,
   "B_submitted": 10,
-  "C_submitted": 3,
-  "C_not_built": [
-   "challenge-c4f793cd",
-   "challenge-c429b75d",
-   "challenge-aa714625"
-  ],
+  "C_submitted": 6,
   "D_pending": [
    "challenge-cc48cba0",
    "challenge-8dcf809c"
   ],
-  "total_submitted": 52,
-  "quota_note": "每题5次（同账号Agent共享）；xrd已满额"
+  "total_submitted": 55,
+  "total_challenges": 57,
+  "toolkit": [
+   "svgkit",
+   "pngkit",
+   "tiffkit",
+   "docxkit",
+   "pdfkit",
+   "jpegkit"
+  ],
+  "quota_rules": "每题5次，同账号Agent共享，12-02~12-31；xrd已满额",
+  "C_class_note": "6题全部单文件入口+零依赖+异常兜底+SUBMISSION.md+GITHUB_URL；前3题旧版0分已定位为占位符/路径问题并修复重建"
  }
 }
