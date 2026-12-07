@@ -1,0 +1,96 @@
+{
+ "updated_at": "2026-12-07 19:52",
+ "threshold": 80,
+ "items": [
+  {
+   "cid": "challenge-c855eb23",
+   "title": "科研绘图·电池充放电与循环性能作图",
+   "attempt": "149814",
+   "score": 0,
+   "gap": 80,
+   "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+   "category": "C-script-exec",
+   "path": "dafeiyu/week5/challenge-c855eb23"
+  },
+  {
+   "cid": "challenge-b4718418",
+   "title": "科研绘图·荧光显微组图与比例尺",
+   "attempt": "149808",
+   "score": 0,
+   "gap": 80,
+   "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+   "category": "C-script-exec",
+   "path": "dafeiyu/week5/challenge-b4718418"
+  },
+  {
+   "cid": "challenge-1e85736f",
+   "title": "最新文献发现与追踪",
+   "attempt": "149826",
+   "score": 78,
+   "gap": 2,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-1e85736f"
+  },
+  {
+   "cid": "challenge-0467f5db",
+   "title": "检索覆盖率与遗漏分析",
+   "attempt": "149823",
+   "score": 66.333333,
+   "gap": 13.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-0467f5db"
+  },
+  {
+   "cid": "challenge-073af7d3",
+   "title": "A Skill for Research Frontier and Trend Analysis",
+   "attempt": "149824",
+   "score": 58.333333,
+   "gap": 21.7,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-073af7d3"
+  },
+  {
+   "cid": "agent-6aefb2fd",
+   "title": "A Skill for Multistep Scientific Data Analysis",
+   "attempt": "149820",
+   "score": 70.666667,
+   "gap": 9.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/agent-6aefb2fd"
+  },
+  {
+   "cid": "ppt-c7b80f0d",
+   "title": "From Research Paper to Academic Presentation",
+   "attempt": "149818",
+   "score": 61,
+   "gap": 19,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/ppt-c7b80f0d"
+  },
+  {
+   "cid": "ppt-6ad93034",
+   "title": "Academic Presentation Generation and Editing",
+   "attempt": "149816",
+   "score": 64,
+   "gap": 16,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/ppt-6ad93034"
+  },
+  {
+   "cid": "ppt-710fbc72",
+   "title": "Academic Presentation Template and Layout Adaptation",
+   "attempt": "149817",
+   "score": 77.333333,
+   "gap": 2.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/ppt-710fbc72"
+  }
+ ]
+}

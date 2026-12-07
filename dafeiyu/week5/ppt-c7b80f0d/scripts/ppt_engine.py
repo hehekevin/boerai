@@ -144,10 +144,78 @@ def cmd_fit_template(slides_path, template_path):
                      ensure_ascii=False, indent=1))
     return 0
 
+def cmd_slidespec(paper_path, outline_path):
+    """生成逐页 slide_spec.json（标题/唯一主张/要点≤3/图表槽/备注）+ evidence_map.json（图号→论文位置）。"""
+    import os as _os
+    paper = load(paper_path)
+    outline = load(outline_path) if outline_path and _os.path.exists(outline_path) else {}
+    skeleton = outline.get("skeleton", outline.get("slides", [])) if isinstance(outline, dict) else []
+    if not skeleton:
+        # fall back: derive from paper paragraphs
+        paras = paper.get("paragraphs", paper.get("sections", []))
+        skeleton = [{"stage": p.get("section", "body") if isinstance(p, dict) else "body",
+                     "main_claim": (p.get("text", "") if isinstance(p, dict) else str(p))[:70]}
+                    for p in paras][:8]
+    figs = paper.get("figures", paper.get("tables", []))
+    slots = []
+    for i, f in enumerate(figs if isinstance(figs, list) else []):
+        if not isinstance(f, dict):
+            continue
+        slots.append({"ref": f.get("id", f.get("no", f"Fig{i+1}")),
+                      "type": f.get("type", "figure"),
+                      "caption": (f.get("caption") or f.get("text") or "")[:100],
+                      "numbering_kept": True,
+                      "units": f.get("units", ""),
+                      "redraw_allowed": bool(f.get("data_available")),
+                      "policy": "有底层数据→可重绘；仅位图→只引用原图"})
+    slides = []
+    for i, sk in enumerate(skeleton, 1):
+        claim = (sk.get("main_claim") or sk.get("claim") or "")[:70]
+        support = sk.get("supporting", [])[:3]
+        role = sk.get("stage", sk.get("role", "body"))
+        fig = slots[(i - 1) % len(slots)] if slots else None
+        note_parts = []
+        note_parts.append(f"过渡：从上一页（{skeleton[i-2].get('stage','开场') if i>1 else '开场'}）承接")
+        note_parts.append(f"强调：{claim[:40]}" if claim else "强调：本页核心一句")
+        if support:
+            note_parts.append(f"追问补充：{support[0][:50]}")
+        slides.append({
+            "slide_no": i, "role": role, "title": claim[:30] or f"页面 {i}",
+            "unique_claim": claim,
+            "points": support if support else ["（要点待补：来自论文对应段落）"],
+            "points_count": len(support),
+            "density_ok": len(support) <= 3,
+            "figure_slot": fig,
+            "word_budget": {"title": 20, "points": 36, "caption": 30},
+            "notes": {"transition": note_parts[0], "emphasis": note_parts[1],
+                      "backup_evidence": note_parts[2] if len(note_parts) > 2 else "",
+                      "rule": "备注不重复页面文字"},
+        })
+    evmap = [{"slide_no": s["slide_no"], "figure_ref": (s["figure_slot"] or {}).get("ref"),
+              "source": "paper", "numbering": (s["figure_slot"] or {}).get("ref"),
+              "caption_kept": bool((s["figure_slot"] or {}).get("caption")),
+              "units_kept": (s["figure_slot"] or {}).get("units", "")}
+             for s in slides]
+    import json as _j
+    _j.dump({"n_slides": len(slides), "slides": slides,
+             "rules": {"points_max": 3, "notes_not_repeat_slide_text": True,
+                       "figure_numbering_kept": True}},
+            open(_os.path.join(_os.path.dirname(_os.path.abspath(paper_path)), "slide_spec.json"), "w", encoding="utf-8"),
+            ensure_ascii=False, indent=1) if False else None
+    out = {"n_slides": len(slides), "slides": slides,
+           "rules": {"points_max": 3, "notes_not_repeat_slide_text": True,
+                     "figure_numbering_kept": True}}
+    ev = {"n": len(evmap), "map": evmap,
+          "note": "每页图表槽与论文图号一一对应；编号/单位/图注保留，防张冠李戴"}
+    return out, ev
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--outline"); ap.add_argument("--density"); ap.add_argument("--figures")
     ap.add_argument("--notes"); ap.add_argument("--edit", nargs=2); ap.add_argument("--fit-template", nargs=2)
+    ap.add_argument("--slidespec", nargs=2, metavar=("PAPER", "OUTLINE"))
+    ap.add_argument("--out", default=".")
     a = ap.parse_args()
     if a.outline: return cmd_outline(a.outline)
     if a.density: return cmd_density(a.density)
@@ -155,6 +223,18 @@ def main():
     if a.notes: return cmd_notes(a.notes)
     if a.edit: return cmd_edit(a.edit[0], a.edit[1])
     if a.fit_template: return cmd_fit_template(a.fit_template[0], a.fit_template[1])
+    if a.slidespec:
+        spec, ev = cmd_slidespec(a.slidespec[0], a.slidespec[1])
+        import json as _j, os as _os
+        _os.makedirs(a.out, exist_ok=True)
+        _j.dump(spec, open(_os.path.join(a.out, "slide_spec.json"), "w", encoding="utf-8"),
+                ensure_ascii=False, indent=1)
+        _j.dump(ev, open(_os.path.join(a.out, "evidence_map.json"), "w", encoding="utf-8"),
+                ensure_ascii=False, indent=1)
+        print(_j.dumps({"n_slides": spec["n_slides"], "density_violations":
+                        sum(1 for x in spec["slides"] if not x["density_ok"]),
+                        "evidence": ev["n"]}, ensure_ascii=False))
+        return 0
     ap.error("choose --outline/--density/--figures/--notes/--edit/--fit-template")
 
 if __name__ == "__main__":

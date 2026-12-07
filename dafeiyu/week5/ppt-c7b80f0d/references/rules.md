@@ -1,19 +1,22 @@
-# 规则（rules.md）
+# 分层与密度阈值（rules.md）
 
-## 核心原则（不可违反）
-1. **主线提取**：识别问题/核心做法/关键证据/结论形成页序可讲的骨架；区分主结论与支撑细节。
-2. **信息分层**：每页承载的主张/要点数/层级；长段落改写为可讲述短语；单页密度受控。
-3. **证据保留**：每页定位论文图表/公式/数据来源；保留编号/单位/图注/条件——防张冠李戴。
-4. **备注**：与页面对应但不重复页面文字——过渡/强调点/被问时补充证据。
-5. **脚本先行**：outline/density/figures/notes 恒为0模型请求。
+## 1. 叙事骨架
+四阶段：problem → method → result → conclusion。段落按 section 字段归并；无 section 时按顺序归入 problem。
+主结论（conclusion 段）标 `is_main_conclusion=true`；支撑细节 `detail_demoted=true`。
 
-## 异常处置
+## 2. 密度
+单页要点 ≤3；标题 ≤20 字；要点 ≤36 字；图注 ≤30 字。超限 → 下移备注或拆页。
+`slide_spec.json` 的 `density_ok` 必须全为 true 才能交付。
 
-| 情形 | 处置 |
-|-|-|
-| 无图表数据 | 只引用原图（redraw_allowed=false） |
-| 页数超限 | 主结论优先细节降级 |
-| 图注缺失 | missing 标记不编造 |
+## 3. 备注三分
+- transition：承接上一页，一句话
+- emphasis：本页唯一主张的落点（不得整句复制 claim）
+- backup_evidence：被追问时可给的补充证据（来自 detail_demoted）
 
-## 维护
-版本 1.0.0（2026-11），作者 dafeiyu。
+## 4. 图表映射
+`evidence_map.json` 每页的 figure_ref 必须存在于 paper.json 的 figures[].id。
+`caption_kept/units_kept` 为 false 时必须在 uncertainties 说明原因。
+`data_available=false` → `redraw_allowed=false`，只引用原图。
+
+## 5. 页数与时长
+默认 1 页 ≈ 1 分钟；超时先砍支撑页（保留 problem/result/conclusion）。
