@@ -1,0 +1,30 @@
+{
+  "name": "dsh-figure-reconcile",
+  "version": "0.1.0",
+  "description": "财报图表核对交接：编写者为每张图建立核对卡（数据+年报页码），审核者逐图核对并批注，合并列出分歧",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "tools/",
+    "templates/",
+    "examples/",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "keywords": [
+    "collaboration",
+    "figure-review",
+    "provenance",
+    "finance"
+  ]
+}

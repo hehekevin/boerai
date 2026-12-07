@@ -174,6 +174,18 @@ def _extract_lines_from_content(content):
             line_buf.append(_decode_text_bytes(s))
             i = j
             continue
+        if c == b"<" and content[i:i+2] != b"<<":
+            j = content.find(b">", i + 1)
+            if j > 0:
+                hx = re.sub(rb"\s+", b"", content[i+1:j])
+                try:
+                    raw = bytes.fromhex(hx.decode("ascii")) if len(hx) % 2 == 0 else b""
+                    if raw:
+                        line_buf.append(_decode_text_bytes(raw))
+                        i = j + 1
+                        continue
+                except Exception:
+                    pass
         # operators
         m = re.match(rb"\s*(TD|Td|Tm|BT|ET|T\*|Tj|TJ|TL)", content[i:i + 16])
         if m and m.group(1):

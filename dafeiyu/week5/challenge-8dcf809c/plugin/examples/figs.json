@@ -1,0 +1,8 @@
+[{"fig_id":"F1","title":"营收趋势（2022-2024）","slide":4,
+  "data":[{"metric":"revenue","value":12345678900,"unit":"元"}],
+  "source":{"page":1,"excerpt":"营业收入 12,345,678,900.00 元"},
+  "image":"figs/revenue_trend.png","claims":["营收连续三年增长"]},
+ {"fig_id":"F2","title":"毛利率变化","slide":5,
+  "data":[{"metric":"gross_margin","value":42.3,"unit":"%"}],
+  "source":{"page":1,"excerpt":"毛利率 42.3%"},
+  "image":"figs/gm.png","claims":["毛利率提升1.2个百分点"]}]
