@@ -1,0 +1,50 @@
+{
+ "n": 6,
+ "found": 6,
+ "found_elsewhere": 0,
+ "unverifiable": 0,
+ "items": [
+  {
+   "metric": "revenue",
+   "value": 8156205302.76,
+   "claimed_page": 7,
+   "found_page": 7,
+   "status": "found"
+  },
+  {
+   "metric": "net_profit",
+   "value": 506848028.78,
+   "claimed_page": 7,
+   "found_page": 7,
+   "status": "found"
+  },
+  {
+   "metric": "total_assets",
+   "value": 14167631458.52,
+   "claimed_page": 7,
+   "found_page": 7,
+   "status": "found"
+  },
+  {
+   "metric": "rd_expense",
+   "value": 218788883.25,
+   "claimed_page": 35,
+   "found_page": 35,
+   "status": "found"
+  },
+  {
+   "metric": "operating_cashflow",
+   "value": 1073972506.88,
+   "claimed_page": 120,
+   "found_page": 120,
+   "status": "found"
+  },
+  {
+   "metric": "eps",
+   "value": 0.6792,
+   "claimed_page": 118,
+   "found_page": 118,
+   "status": "found"
+  }
+ ]
+}

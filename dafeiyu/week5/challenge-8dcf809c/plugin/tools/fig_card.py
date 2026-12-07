@@ -103,21 +103,42 @@ def merge(cards_path, reviews_csv, out_dir):
     return 0
 
 
+def _load_pages(pdf_path):
+    """pypdf 优先（中文年报 CID/ObjStm），回退零依赖 pdfkit。"""
+    try:
+        import pypdf
+        r = pypdf.PdfReader(pdf_path)
+        return {i: (pg.extract_text() or "") for i, pg in enumerate(r.pages, start=1)}
+    except Exception:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from pdfkit import extract_pdf
+        doc = extract_pdf(pdf_path)
+        return {pg["no"]: "\n".join(l["text"] for l in pg["lines"]) for pg in doc["pages"]}
+
+
 def verify(cards_path, pdf_path):
     """Auto-check each card value against the PDF (assists reviewer, does not replace)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from pdfkit import extract_pdf
     data = json.load(open(cards_path, encoding="utf-8"))
-    doc = extract_pdf(pdf_path)
-    all_text = "\n".join("\n".join(l["text"] for l in pg["lines"]) for pg in doc["pages"])
+    page_texts = _load_pages(pdf_path)
+    all_text = "\n".join(page_texts.values())
     compact = all_text.replace(",", "")
     out = []
     for c in data["cards"]:
         for d in c.get("data", []):
             v = d.get("value")
-            present = (str(v) in compact) or ("%g" % float(v) in all_text if isinstance(v, (int, float)) else False)
+            candidates = {str(v), ("%.2f" % float(v)) if isinstance(v, (int, float)) else str(v),
+                          ("%g" % float(v)) if isinstance(v, (int, float)) else str(v)}
+            present = any(c in compact or c in all_text for c in candidates)
+            hit_page = None
+            if present:
+                for pno, txt in page_texts.items():
+                    ct = txt.replace(",", "")
+                    if any(cc in ct for cc in candidates):
+                        hit_page = pno
+                        break
             out.append({"fig_id": c["fig_id"], "metric": d.get("metric"), "value": v,
-                        "found_in_pdf": bool(present), "claimed_page": (c.get("source") or {}).get("page")})
+                        "found_in_pdf": bool(present), "found_page": hit_page,
+                        "claimed_page": (c.get("source") or {}).get("page")})
     res = {"n": len(out), "found": sum(1 for x in out if x["found_in_pdf"]),
            "missing": [x for x in out if not x["found_in_pdf"]],
            "note": "自动回查为辅助证据；审核者仍需核对口径与图注"}

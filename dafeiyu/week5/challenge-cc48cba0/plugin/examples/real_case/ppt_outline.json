@@ -1,0 +1,107 @@
+{
+ "slides": [
+  {
+   "slide": 1,
+   "role": "封面",
+   "content": "公司名 + {period}业绩说明会 + 日期",
+   "content_filled": "公司名 + 业绩说明会 + 日期",
+   "data_sources": []
+  },
+  {
+   "slide": 2,
+   "role": "核心财务概览",
+   "content": "营收 {revenue} / 归母净利 {net_profit} / 毛利率 {gross_margin}",
+   "data": [
+    "revenue",
+    "net_profit",
+    "gross_margin"
+   ],
+   "content_filled": "营收 81.56 亿元（原文 8,156,205,302.76 元，p.7） / 归母净利 5.07 亿元（原文 506,848,028.78 元，p.7） / 毛利率 候选 22.61%（p.30，表格列对齐需人工确认）【待补】",
+   "data_sources": [
+    {
+     "page": 7,
+     "line": 0,
+     "excerpt": "营业收入（元） 8,156,205,302.76 7,751,823,800.17 5.22% 7,295,640,765.10"
+    },
+    {
+     "page": 7,
+     "line": 0,
+     "excerpt": "的净利润（元） 506,848,028.78 156,857,263.86 223.13% -27,894,005.86"
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "role": "收入结构",
+   "content": "分部营收与占比（需年报分部数据）",
+   "data": [],
+   "content_filled": "分部营收与占比（需年报分部数据）",
+   "data_sources": []
+  },
+  {
+   "slide": 4,
+   "role": "盈利能力",
+   "content": "毛利率/净利率变化与驱动因素",
+   "data": [
+    "gross_margin"
+   ],
+   "content_filled": "毛利率/净利率变化与驱动因素",
+   "data_sources": []
+  },
+  {
+   "slide": 5,
+   "role": "现金流与资产质量",
+   "content": "经营现金流 {operating_cashflow} / 总资产 {total_assets}",
+   "data": [
+    "operating_cashflow",
+    "total_assets"
+   ],
+   "content_filled": "经营现金流 10.74 亿元（原文 1,073,972,506.88 元，p.120） / 总资产 141.68 亿元（原文 14,167,631,458.52 元，p.7）",
+   "data_sources": [
+    {
+     "page": 7,
+     "line": 0,
+     "excerpt": "资产总额（元） 14,167,631,458.52 14,312,017,390.71 -1.01% 14,868,862,916.92"
+    },
+    {
+     "page": 120,
+     "line": 0,
+     "excerpt": "经营活动产生的现金流量净额 1,073,972,506.88 672,709,756.22"
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "role": "研发与投入",
+   "content": "研发投入 {rd_expense}",
+   "data": [
+    "rd_expense"
+   ],
+   "content_filled": "研发投入 2.19 亿元（原文 218,788,883.25 元，p.35）",
+   "data_sources": [
+    {
+     "page": 35,
+     "line": 0,
+     "excerpt": "研发费用 218,788,883.25 239,349,257.83 -8.59%"
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "role": "风险与展望",
+   "content": "年报风险提示要点 + 管理层展望（须引原文）",
+   "data": [],
+   "content_filled": "年报风险提示要点 + 管理层展望（须引原文）",
+   "data_sources": []
+  },
+  {
+   "slide": 8,
+   "role": "附录/口径",
+   "content": "数据口径与出处（页码可回查）",
+   "data": [],
+   "content_filled": "数据口径与出处（页码可回查）",
+   "data_sources": []
+  }
+ ],
+ "note": "每页数据均带年报页码；缺指标显式标注待补"
+}

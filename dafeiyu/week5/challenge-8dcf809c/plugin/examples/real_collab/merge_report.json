@@ -1,0 +1,22 @@
+{
+ "n": 3,
+ "agree": 0,
+ "disagree": 0,
+ "pending": 3,
+ "disagree_items": [],
+ "pending_items": [
+  {
+   "fig_id": "F1",
+   "title": "营收与净利趋势（2023-2025）"
+  },
+  {
+   "fig_id": "F2",
+   "title": "毛利率（制造业口径）"
+  },
+  {
+   "fig_id": "F3",
+   "title": "经营活动现金流净额"
+  }
+ ],
+ "rule": "只把 verdict 非 pass 的图列入讨论；讨论后由编写者修订并在 cards.json 记录修订版本"
+}

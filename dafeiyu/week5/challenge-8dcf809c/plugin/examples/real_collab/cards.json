@@ -1,0 +1,99 @@
+{
+ "n": 3,
+ "cards": [
+  {
+   "fig_id": "F1",
+   "title": "营收与净利趋势（2023-2025）",
+   "slide": 4,
+   "data": [
+    {
+     "metric": "revenue_2025",
+     "value": 8156205302.76,
+     "unit": "元"
+    },
+    {
+     "metric": "net_profit_2025",
+     "value": 506848028.78,
+     "unit": "元"
+    }
+   ],
+   "source": {
+    "page": 7,
+    "excerpt": "营业收入（元） 8,156,205,302.76 7,751,823,800.17 7,295,640,765.10 / 的净利润（元） 506,848,028.78 156,857,263.86 -27,894,005.86"
+   },
+   "image": "fig_three_year_trend.png",
+   "claims": [
+    "营收连续三年增长",
+    "2025 净利同比 +223.13%"
+   ],
+   "handoff": {
+    "from": "writer",
+    "checklist": [
+     "每个数值是否带年报页码",
+     "图注是否写明口径",
+     "claims 是否都能在年报找到依据"
+    ]
+   },
+   "review": null
+  },
+  {
+   "fig_id": "F2",
+   "title": "毛利率（制造业口径）",
+   "slide": 5,
+   "data": [
+    {
+     "metric": "gross_margin_manufacturing",
+     "value": 22.61,
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "page": 30,
+    "excerpt": "制造业 8,155,710,019.73 6,311,983,883.41 22.61% 5.24% -1.05% 4.92%"
+   },
+   "image": "fig_gm.png",
+   "claims": [
+    "制造业毛利率 22.61%，同比提升 4.92 个百分点"
+   ],
+   "handoff": {
+    "from": "writer",
+    "checklist": [
+     "每个数值是否带年报页码",
+     "图注是否写明口径",
+     "claims 是否都能在年报找到依据"
+    ]
+   },
+   "review": null
+  },
+  {
+   "fig_id": "F3",
+   "title": "经营活动现金流净额",
+   "slide": 6,
+   "data": [
+    {
+     "metric": "operating_cashflow_2025",
+     "value": 1073972506.88,
+     "unit": "元"
+    }
+   ],
+   "source": {
+    "page": 120,
+    "excerpt": "经营活动产生的现金流量净额 1,073,972,506.88 672,709,756.22"
+   },
+   "image": "fig_cf.png",
+   "claims": [
+    "经营现金流同比增长 59.65%（正文 p.38）"
+   ],
+   "handoff": {
+    "from": "writer",
+    "checklist": [
+     "每个数值是否带年报页码",
+     "图注是否写明口径",
+     "claims 是否都能在年报找到依据"
+    ]
+   },
+   "review": null
+  }
+ ],
+ "usage": "审核者用 review 子命令逐图填写 verdict(pass/question/reject)+comment"
+}

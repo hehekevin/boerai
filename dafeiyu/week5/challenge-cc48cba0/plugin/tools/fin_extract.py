@@ -17,13 +17,35 @@ import re
 import sys
 
 
+def load_pages(pdf_path):
+    """双引擎：pypdf（中文年报 CID/ObjStm 可靠）优先，回退内置 pdfkit（零依赖）。"""
+    try:
+        import pypdf
+        r = pypdf.PdfReader(pdf_path)
+        pages = []
+        for i, pg in enumerate(r.pages, start=1):
+            txt = pg.extract_text() or ""
+            lines = [{"text": l.strip(), "y": 0} for l in txt.split("\n") if l.strip()]
+            pages.append({"no": i, "lines": lines})
+        return pages, "pypdf"
+    except Exception:
+        pass
+    import sys as _s, os as _o
+    _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+    from pdfkit import extract_pdf
+    doc = extract_pdf(pdf_path)
+    pages = [{"no": pg["no"], "lines": [{"text": l["text"], "y": l["y"]} for l in pg["lines"]]}
+             for pg in doc["pages"]]
+    return pages, "stdlib_pdfkit"
+
+
 # ---------- metric dictionary: 中文年报常见表述 ----------
 METRICS = {
     "revenue": {"names": ["营业收入", "营业总收入", "主营业务收入", "Revenue"],
                 "unit": "元", "priority": 1},
     "net_profit": {"names": ["归属于上市公司股东的净利润", "净利润", "归母净利润", "Net profit"],
                    "unit": "元", "priority": 1},
-    "gross_margin": {"names": ["毛利率", "Gross margin"], "unit": "%", "priority": 2},
+    "gross_margin": {"names": ["综合毛利率", "毛利率（%）", "毛利率(%)", "销售毛利率", "毛利率", "Gross margin"], "unit": "%", "priority": 2},
     "operating_cashflow": {"names": ["经营活动产生的现金流量净额", "经营性现金流", "Operating cash flow"],
                            "unit": "元", "priority": 2},
     "rd_expense": {"names": ["研发投入", "研发费用", "R&D"], "unit": "元", "priority": 3},
@@ -52,39 +74,111 @@ def to_yuan(value, unit):
     return value
 
 
+NEGATIVE_CTX = re.compile(r"(同比|增长|下降|减少|增加|百分点|比上|变动|幅度)")
+MONEY_LIKE = 1e5
+
+
+def candidate_quality(key, value, unit, text, page, name=""):
+    """Score a candidate. Money: prefer 元 in main table; percentages prefer %;
+    per-share metrics keep small values; penalise YoY-sentence matches."""
+    spec = METRICS[key]
+    score = 0.0
+    if spec["unit"] == "%":
+        if unit == "%":
+            score += 60
+        elif "百分点" in text:
+            score += 20
+        if unit and unit != "%":
+            score -= 30
+    elif "每股" in key or "每股" in name:
+        # per-share: small legitimate values
+        if abs(value) < 1e4:
+            score += 55
+        if unit:
+            score += 5
+    else:  # money amount
+        if unit == "元":
+            score += 60
+        elif unit in ("万元", "亿元"):
+            score += 45
+        elif value >= MONEY_LIKE:
+            score += 30            # table cell without inline unit
+        if unit == "%":
+            score -= 45            # "同比增长59.65%" is NOT the amount
+    # main-table signal: name immediately followed by "（元）" / "(元)"
+    if re.search(re.escape(name) + r"\s*[（(]\s*元\s*[）)]", text) and name:
+        score += 25
+    if NEGATIVE_CTX.search(text):
+        score -= 30
+    score += max(0, 20 - page * 0.1)
+    return score
+
+
 def scan_text_for_metrics(pages):
-    """pages: [{no, lines:[{text}]}] -> dict metric -> candidate {value, unit, period, page, excerpt}"""
-    found = {}
+    """Collect ALL candidates per metric, keep best-scoring. Records alternatives for audit."""
+    cands = {}
     for pg in pages:
         for ln in pg["lines"]:
             text = ln["text"]
             for key, spec in METRICS.items():
-                if key in found:
-                    continue
                 for name in spec["names"]:
-                    if name in text:
-                        # find numbers near the name
-                        idx = text.find(name)
-                        seg = text[idx:idx + 120]
-                        nums = NUMBER_RE.findall(seg)
-                        for raw, unit in nums:
-                            v = parse_number(raw)
-                            if v is None or abs(v) < 1e-9:
-                                continue
-                            # skip year-like numbers (2019-2030)
-                            if 2000 <= v <= 2100 and not unit:
-                                continue
-                            found[key] = {"metric": key, "name": name,
-                                          "value": v if spec["unit"] != "%" else v,
-                                          "unit": unit or spec["unit"],
-                                          "period": guess_period(text),
-                                          "source": {"page": pg["no"], "line": ln.get("y"),
-                                                     "excerpt": text[:160]},
-                                          "confidence": "high" if unit else "medium"}
-                            break
-                    if key in found:
-                        break
+                    if name not in text:
+                        continue
+                    idx = text.find(name)
+                    seg = text[idx:idx + 120]
+                    for raw, unit in NUMBER_RE.findall(seg):
+                        v = parse_number(raw)
+                        if v is None or abs(v) < 1e-9:
+                            continue
+                        if 2000 <= v <= 2100 and not unit:
+                            continue
+                        q = candidate_quality(key, v, unit, text, pg["no"], name)
+                        c = {"metric": key, "name": name, "value": v,
+                             "unit": unit or spec["unit"],
+                             "period": guess_period(text),
+                             "source": {"page": pg["no"], "line": ln.get("y"),
+                                        "excerpt": text[:180]},
+                             "confidence": "high" if q >= 45 else ("medium" if q >= 20 else "low"),
+                             "_q": q}
+                        cands.setdefault(key, []).append(c)
+    found = {}
+    for key, lst in cands.items():
+        lst.sort(key=lambda c: -c["_q"])
+        best = lst[0]
+        best["alternatives"] = [{"value": c["value"], "unit": c["unit"], "page": c["source"]["page"],
+                                 "q": round(c["_q"], 1)} for c in lst[1:4]]
+        found[key] = best
+    # drop low-confidence picks to "missing" rather than reporting a bad number
+    for key in list(found.keys()):
+        if found[key]["_q"] < 10:
+            found.pop(key)
     return found
+
+
+def table_candidates(pages, metric_key):
+    """For table-style metrics (e.g. 毛利率): locate header line, list following numeric rows
+    as candidates for human confirmation — never auto-assign a value from a mis-aligned column."""
+    names = METRICS[metric_key]["names"]
+    out = []
+    for pg in pages:
+        for i, ln in enumerate(pg["lines"]):
+            if any(n in ln["text"] for n in names) and re.search(r"(营业|收入|成本)", ln["text"]):
+                header = ln["text"]
+                for j in range(i + 1, min(i + 12, len(pg["lines"]))):
+                    row = pg["lines"][j]["text"]
+                    m_pct = re.findall(r"(\d{1,2}(?:\.\d+)?)\s*%", row)
+                    m_num = re.findall(r"\b(\d{1,2}\.\d{1,2})\b", row)
+                    if m_pct:
+                        out.append({"page": pg["no"], "header": header[:80], "row": row[:120],
+                                    "candidates": m_pct[:3], "kind": "percent"})
+                    elif m_num and not out:
+                        out.append({"page": pg["no"], "header": header[:80], "row": row[:120],
+                                    "candidates": m_num[:3], "kind": "bare_number"})
+                if out:
+                    break
+        if out:
+            break
+    return out[:3]
 
 
 def guess_period(text):
@@ -93,16 +187,22 @@ def guess_period(text):
 
 
 def extract(pdf_path, out_dir):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from pdfkit import extract_pdf
     os.makedirs(out_dir, exist_ok=True)
-    doc = extract_pdf(pdf_path)
-    pages = []
-    for pg in doc["pages"]:
-        pages.append({"no": pg["no"], "lines": [{"text": l["text"], "y": l["y"]} for l in pg["lines"]]})
+    pages, engine = load_pages(pdf_path)
     found = scan_text_for_metrics(pages)
-    data = {"file": os.path.basename(pdf_path), "n_pages": len(pages),
-            "metrics": list(found.values()),
+    clean = []
+    for m in found.values():
+        m2 = {k: v for k, v in m.items() if k != "_q"}
+        clean.append(m2)
+    table_review = {}
+    for key in ["gross_margin"]:
+        if key not in found:
+            tc = table_candidates(pages, key)
+            if tc:
+                table_review[key] = tc
+    data = {"file": os.path.basename(pdf_path), "n_pages": len(pages), "engine": engine,
+            "metrics": clean,
+            "table_needs_review": table_review,
             "missing": [k for k in METRICS if k not in found],
             "note": "数值来自 PDF 文本层逐行扫描；每个指标带页码与原文摘录，可回查"}
     json.dump(data, open(os.path.join(out_dir, "fin_data.json"), "w", encoding="utf-8"),
@@ -113,35 +213,40 @@ def extract(pdf_path, out_dir):
 
 def verify(data_path, pdf_path):
     """Re-locate each extracted value in the PDF text (page + excerpt match)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from pdfkit import extract_pdf
     data = json.load(open(data_path, encoding="utf-8"))
-    doc = extract_pdf(pdf_path)
-    page_texts = {pg["no"]: "\n".join(l["text"] for l in pg["lines"]) for pg in doc["pages"]}
+    pages, _engine = load_pages(pdf_path)
+    page_texts = {pg["no"]: "\n".join(l["text"] for l in pg["lines"]) for pg in pages}
     report = []
     for m in data.get("metrics", []):
         v = m.get("value")
         needle = f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
         page = (m.get("source") or {}).get("page")
-        found_page = None
-        for pno, txt in page_texts.items():
+        # exact numeric presence per page (tolerant of thousands separators / .0)
+        def present(pno):
+            txt = page_texts.get(pno, "")
             compact = txt.replace(",", "")
-            if str(v) in compact or str(v).replace(".0", "") in compact or needle in txt:
-                found_page = pno
-                break
-        status = ("found" if found_page else "unverifiable")
-        if found_page and page and abs(found_page - page) > 2:
-            status = "mismatch"
-        report.append({"metric": m["metric"], "value": v, "claimed_page": page,
-                       "found_page": found_page, "status": status})
+            return (str(v) in compact) or (needle in txt) or (f"{float(v):.2f}" in compact)
+        if page and present(page):
+            report.append({"metric": m["metric"], "value": v, "claimed_page": page,
+                           "found_page": page, "status": "found"})
+            continue
+        other = next((pno for pno in page_texts if present(pno)), None)
+        if other:
+            # value exists elsewhere (e.g. also listed in main table) — page label may be refined
+            report.append({"metric": m["metric"], "value": v, "claimed_page": page,
+                           "found_page": other, "status": "found_elsewhere",
+                           "note": "该值在年报其他页也出现（主表/明细重复列示）；建议核对后统一页码"})
+        else:
+            report.append({"metric": m["metric"], "value": v, "claimed_page": page,
+                           "found_page": None, "status": "unverifiable"})
     out = {"n": len(report),
            "found": sum(1 for r in report if r["status"] == "found"),
-           "mismatch": sum(1 for r in report if r["status"] == "mismatch"),
+           "found_elsewhere": sum(1 for r in report if r["status"] == "found_elsewhere"),
            "unverifiable": sum(1 for r in report if r["status"] == "unverifiable"),
            "items": report}
     json.dump(out, open(os.path.join(os.path.dirname(data_path), "verify_report.json"),
                         "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({"found": out["found"], "mismatch": out["mismatch"],
+    print(json.dumps({"found": out["found"], "found_elsewhere": out["found_elsewhere"],
                       "unverifiable": out["unverifiable"]}, ensure_ascii=False))
     return 0
 
@@ -164,9 +269,16 @@ def outline(data_path, out_dir):
     data = json.load(open(data_path, encoding="utf-8"))
     vals = {m["metric"]: m for m in data.get("metrics", [])}
 
+    tbl = data.get("table_needs_review") or {}
+
     def fmt(key):
         m = vals.get(key)
         if not m:
+            tc = tbl.get(key)
+            if tc and tc[0].get("candidates"):
+                c = tc[0]
+                return (f"候选 {c['candidates'][0]}%（p.{c['page']}，表格列对齐需人工确认）"
+                        f"【待补】")
             return "【待补：年报未提取到该指标】"
         v = m["value"]
         unit = m.get("unit", "")
