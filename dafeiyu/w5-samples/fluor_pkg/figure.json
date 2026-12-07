@@ -1,0 +1,36 @@
+{
+ "samples": [
+  {
+   "name": "Sample A",
+   "file": "sampleA.tif",
+   "channels": [
+    {
+     "name": "DAPI"
+    },
+    {
+     "name": "GFP"
+    },
+    {
+     "name": "RFP"
+    }
+   ]
+  },
+  {
+   "name": "Sample B",
+   "file": "sampleB.tif",
+   "channels": [
+    {
+     "name": "DAPI"
+    },
+    {
+     "name": "GFP"
+    },
+    {
+     "name": "RFP"
+    }
+   ]
+  }
+ ],
+ "cell_width": 120,
+ "scale_bar_um": 2
+}

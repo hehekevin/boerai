@@ -1,0 +1,12 @@
+{
+ "active_mass_mg": 2.0,
+ "mass_unit": "mg",
+ "target_cycles": 10,
+ "retention_basis": "first",
+ "capacity_type": "discharge",
+ "coulombic_definition": "discharge_over_charge",
+ "figure_width": 640,
+ "panel": "dual",
+ "want_png": true,
+ "title": "Test cell cycling"
+}

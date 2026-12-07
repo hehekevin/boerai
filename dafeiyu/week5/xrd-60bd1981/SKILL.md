@@ -19,9 +19,13 @@ description: XRD 双面板图稿自查与修复。以 data.json 为唯一依据�
 
 ## 调用方式（平台运行契约）
 
+入口脚本位于**包根目录** `fix_figure.py`（单文件、自包含、零第三方依赖，不要从 scripts/ 调用）：
+
 ```bash
 python fix_figure.py <图稿包目录> <输出目录>
 ```
+
+若你是执行本 Skill 的 Agent：在工作目录中运行上面这条命令，`<图稿包目录>` 指包含 figure.svg 与 data.json 的目录，`<输出目录>` 自建；运行后核对输出目录四个文件（figure.svg / figure.png / issues.json / result.json）齐备。脚本对未知结构做了兜底：任何异常都会仍然产出这四个文件（result.json 中 status=failed/partial 并说明原因），不会静默失败。
 
 产物：
 
@@ -48,7 +52,8 @@ python fix_figure.py <图稿包目录> <输出目录>
 
 ## 资源
 
-- `scripts/fix_figure.py` — 检查与修复主程序（零依赖）
+- `fix_figure.py`（包根目录）— 检查与修复主程序（单文件自包含，平台调用入口）
+- `scripts/fix_figure.py` — 同一程序的模块化版本（保留供调试）
 - `scripts/svgkit.py` — 纯标准库 SVG 构建/解析工具
 - `scripts/pngkit.py` — 纯标准库 PNG 编解码 + 简体光栅化（回退导出）
 - `references/xrd-check-rules.md` — 判定规则与容差说明
