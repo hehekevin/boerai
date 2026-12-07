@@ -1,0 +1,7 @@
+{
+ "case_id": "REQUIRED",
+ "status": "success|partial|failed",
+ "result": {},
+ "evidence": [],
+ "uncertainties": []
+}

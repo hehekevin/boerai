@@ -1,0 +1,8 @@
+{
+ "_comment": "合并 output_contract",
+ "case_id": "REQUIRED",
+ "status": "success|partial|failed",
+ "result": {},
+ "evidence": [],
+ "uncertainties": []
+}
