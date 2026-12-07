@@ -1,0 +1,9 @@
+{
+ "_comment": "合并 case.json 的 output_contract 字段与 case_id",
+ "case_id": "REQUIRED",
+ "status": "success | partial | failed",
+ "status_reason": "",
+ "result": {},
+ "evidence": [],
+ "uncertainties": []
+}
