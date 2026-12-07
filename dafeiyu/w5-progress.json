@@ -201,7 +201,7 @@
    "built": true,
    "tested": true,
    "pushed": true,
-   "submitted": "150036",
+   "submitted": "150120",
    "score": null,
    "notes": "",
    "last_status": "submitted",
@@ -210,8 +210,10 @@
    "submitted_history": [
     "149864"
    ],
-   "quota_used": 4,
-   "handled_at": "2026-12-07 22:01"
+   "quota_used": 5,
+   "handled_at": "2026-12-07 23:02",
+   "quota_full": true,
+   "improve_note": "v3 矢量重绘版：node_extract(腐蚀+连通域)+redraw(Pillow渲染/精确箭头/节点片段保留原文字)；配额已用尽"
   },
   "challenge-0000dcf9": {
    "title": "科研绘图·局部修改与连续版本保护",
