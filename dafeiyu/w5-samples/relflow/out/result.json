@@ -1,0 +1,21 @@
+{
+ "case_id": "relation-arrow",
+ "status": "success",
+ "result": {
+  "figure_svg": "figure.svg",
+  "figure_png": "figure.png",
+  "fixes": "fixes.json",
+  "n_relations": 2
+ },
+ "evidence": [
+  {
+   "source": "relations.json",
+   "n_relations": 2
+  },
+  {
+   "source": "nodes.json",
+   "n_nodes": 3
+  }
+ ],
+ "uncertainties": []
+}

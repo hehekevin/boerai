@@ -1,0 +1,8 @@
+{"relations":[
+  {"from":"N02","to":"N00","label":"原始数据","bidir":false},
+  {"from":"N00","to":"N01","label":"特征向量","bidir":false}
+ ],
+ "fixes":[
+  {"fig_ref":"origin","problem":"模型训练→特征提取 的箭头方向反了","original":"模型训练→特征提取","fixed":"特征提取→模型训练","basis":"正确关系清单：特征提取产生特征供模型训练"}
+ ],
+ "layout":{"portrait":false,"margin":40,"gap":80}}

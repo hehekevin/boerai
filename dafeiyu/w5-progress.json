@@ -25,7 +25,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 0,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-b4718418": {
    "title": "科研绘图·荧光显微组图与比例尺",
@@ -39,7 +39,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 0,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-c4f793cd": {
    "title": "科研绘图·生物实验样本计数与误差线",
@@ -53,7 +53,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 0,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-c429b75d": {
    "title": "科研绘图·曲线图片的数据恢复与可编辑重绘",
@@ -67,7 +67,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 0,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-aa714625": {
    "title": "科研绘图·规范导出与文件检查",
@@ -91,7 +91,7 @@
    "submitted": "150032",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 70,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -110,7 +110,9 @@
    "submitted": "149858",
    "score": null,
    "notes": "",
-   "last_status": "submitted"
+   "last_status": "scored",
+   "last_score": 60,
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-b54a152b": {
    "title": "科研写作｜讨论起草中的冗余防御性表达预防",
@@ -122,7 +124,7 @@
    "submitted": "150033",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 73.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -153,7 +155,7 @@
    "submitted": "150035",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 56.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -172,7 +174,7 @@
    "submitted": "150067",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 47,
    "scored_at": "2026-12-07 21:57",
    "quota_used": 3,
@@ -188,7 +190,9 @@
    "submitted": "149863",
    "score": null,
    "notes": "",
-   "last_status": "submitted"
+   "last_status": "scored",
+   "last_score": 73.75,
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-1233bebf": {
    "title": "科研绘图·关系图的箭头校正与版面重排",
@@ -200,7 +204,7 @@
    "submitted": "150036",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 47,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -219,7 +223,7 @@
    "submitted": "150037",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 70,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -238,7 +242,7 @@
    "submitted": "150038",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 51,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -279,7 +283,7 @@
    "submitted": "150039",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 60.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -298,7 +302,7 @@
    "submitted": "150040",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 72.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -317,7 +321,7 @@
    "submitted": "150028",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 78,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -336,7 +340,7 @@
    "submitted": "150029",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 66.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -355,7 +359,7 @@
    "submitted": "150041",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 76.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -374,7 +378,7 @@
    "submitted": "150042",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 54,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -393,7 +397,7 @@
    "submitted": "150043",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 53.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -412,7 +416,9 @@
    "submitted": "149851",
    "score": null,
    "notes": "",
-   "last_status": "submitted"
+   "last_status": "scored",
+   "last_score": 55,
+   "scored_at": "2026-12-07 22:32"
   },
   "product-arena-01-5a9928c1": {
    "title": "Reading 03 · Research Paper Translation",
@@ -424,7 +430,7 @@
    "submitted": "150044",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 65.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -443,7 +449,7 @@
    "submitted": "150045",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 70,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -462,7 +468,7 @@
    "submitted": "150046",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 64.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -481,7 +487,7 @@
    "submitted": "150047",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 67.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -500,7 +506,7 @@
    "submitted": "150048",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 75,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -519,7 +525,7 @@
    "submitted": "150049",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 55.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -538,7 +544,7 @@
    "submitted": "150050",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 62,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -557,7 +563,7 @@
    "submitted": "150052",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 65,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -576,7 +582,7 @@
    "submitted": "150054",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 52,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -595,7 +601,7 @@
    "submitted": "150055",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 73.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -616,7 +622,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 61.333333,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-80dd5ddc": {
    "title": "A Skill for Source-Linked Question Answering over Research Libraries",
@@ -630,7 +636,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 63.666667,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-c050aaed": {
    "title": "Organizing and Retrieving Literature Annotations",
@@ -642,7 +648,7 @@
    "submitted": "150056",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 70,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -661,7 +667,7 @@
    "submitted": "150057",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 64,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -680,7 +686,7 @@
    "submitted": "150058",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 67.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -701,7 +707,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 67,
-   "scored_at": "2026-12-07 21:57",
+   "scored_at": "2026-12-07 22:32",
    "submitted_history": [
     "149824"
    ],
@@ -721,7 +727,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 68,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-cbe96f01": {
    "title": "Checking Citations and Factual Claims in Research Papers",
@@ -733,7 +739,7 @@
    "submitted": "150059",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 74.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -752,7 +758,7 @@
    "submitted": "150060",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 79,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -773,7 +779,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 83,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-a0e888fa": {
    "title": "科研数据清洗与处理",
@@ -785,7 +791,7 @@
    "submitted": "150061",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 68,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -804,7 +810,7 @@
    "submitted": "150062",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 64.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -823,7 +829,7 @@
    "submitted": "150063",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 73,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -842,7 +848,7 @@
    "submitted": "150030",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 70.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -863,7 +869,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 73,
-   "scored_at": "2026-12-07 21:57",
+   "scored_at": "2026-12-07 22:32",
    "submitted_history": [
     "149818"
    ],
@@ -883,7 +889,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 64,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "ppt-710fbc72": {
    "title": "Academic Presentation Template and Layout Adaptation",
@@ -895,7 +901,7 @@
    "submitted": "150031",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 77.333333,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -914,7 +920,7 @@
    "submitted": "150064",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 68,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -935,7 +941,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 77.333333,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   },
   "challenge-ec02b694": {
    "title": "Constrained Optimization of Experimental Parameters",
@@ -947,7 +953,7 @@
    "submitted": "150065",
    "score": null,
    "notes": "",
-   "last_status": "scored",
+   "last_status": "submitted",
    "last_score": 72.666667,
    "scored_at": "2026-12-07 21:57",
    "submitted_history": [
@@ -968,7 +974,7 @@
    "notes": "",
    "last_status": "scored",
    "last_score": 49,
-   "scored_at": "2026-12-07 21:57"
+   "scored_at": "2026-12-07 22:32"
   }
  },
  "quota_rules": {

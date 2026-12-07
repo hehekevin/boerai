@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07 21:57",
+ "updated_at": "2026-12-07 22:32",
  "threshold": 80,
  "items": [
   {
@@ -481,6 +481,36 @@
    "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
    "category": "A-legacy-skill",
    "path": "dafeiyu/week5/challenge-8354c69a"
+  },
+  {
+   "cid": "ai-53cb5f80",
+   "title": "科研写作｜语境判别：AI 特征是否构成编辑问题",
+   "attempt": "149858",
+   "score": 60,
+   "gap": 20,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "B-new-skill-formula",
+   "path": "dafeiyu/week5/ai-53cb5f80"
+  },
+  {
+   "cid": "challenge-c6011c12",
+   "title": "科研绘图·系列图的素材与风格统一",
+   "attempt": "149863",
+   "score": 73.75,
+   "gap": 6.2,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "B-new-skill",
+   "path": "dafeiyu/week5/challenge-c6011c12"
+  },
+  {
+   "cid": "challenge-f35e4ca5",
+   "title": "Research Reading 02: Interpreting Scientific Figures",
+   "attempt": "149851",
+   "score": 55,
+   "gap": 25,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-f35e4ca5"
   }
  ]
 }
