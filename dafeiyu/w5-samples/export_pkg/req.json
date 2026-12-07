@@ -1,0 +1,10 @@
+{
+ "file_name": "figure1",
+ "format": "TIFF",
+ "width_in": 3.5,
+ "height_in": 2.5,
+ "dpi": 300,
+ "color_mode": "RGB",
+ "compression": "LZW",
+ "max_size_mb": 10
+}

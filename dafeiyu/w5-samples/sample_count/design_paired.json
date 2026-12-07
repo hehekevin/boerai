@@ -1,0 +1,11 @@
+{
+ "group_col": "group",
+ "subject_col": "subject_id",
+ "tech_rep_col": "tech_rep",
+ "value_col": "value",
+ "paired": true,
+ "error_bar": "CI",
+ "scale": "log10",
+ "y_label": "Titer (1/mL)",
+ "title": "Paired log-scale summary"
+}

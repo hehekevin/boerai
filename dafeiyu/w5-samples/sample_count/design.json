@@ -1,0 +1,11 @@
+{
+ "group_col": "group",
+ "subject_col": "subject_id",
+ "tech_rep_col": "tech_rep",
+ "value_col": "value",
+ "paired": false,
+ "error_bar": "SEM",
+ "scale": "linear",
+ "y_label": "Intensity (a.u.)",
+ "title": "Sample summary (linear, SEM)"
+}

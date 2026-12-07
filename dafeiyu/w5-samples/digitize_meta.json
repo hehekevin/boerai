@@ -1,0 +1,37 @@
+{
+ "axes": {
+  "x": {
+   "min": 0,
+   "max": 10,
+   "scale": "linear",
+   "label": "Time (s)"
+  },
+  "y": {
+   "min": 0,
+   "max": 100,
+   "scale": "linear",
+   "label": "Signal (a.u.)"
+  }
+ },
+ "series": [
+  {
+   "name": "Red series",
+   "rgb": [
+    220,
+    30,
+    30
+   ],
+   "type": "line"
+  },
+  {
+   "name": "Blue series",
+   "rgb": [
+    30,
+    60,
+    220
+   ],
+   "type": "line"
+  }
+ ],
+ "title": "Digitize test"
+}
