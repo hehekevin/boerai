@@ -506,12 +506,18 @@
    "built": true,
    "tested": true,
    "pushed": true,
-   "submitted": "149824",
+   "submitted": "149954",
    "score": null,
    "notes": "",
    "last_status": "scored",
    "last_score": 58.333333,
-   "scored_at": "2026-12-07 19:52"
+   "scored_at": "2026-12-07 19:52",
+   "submitted_history": [
+    "149824"
+   ],
+   "handled_at": "2026-12-07 19:58",
+   "quota_used": 3,
+   "improve_note": "v2: 去占位符+新引擎(trend_engine/slidespec+evidence_map)"
   },
   "challenge-041f89c5": {
    "title": "A Skill for Research Topic and Novelty Assessment",
@@ -620,12 +626,18 @@
    "built": true,
    "tested": true,
    "pushed": true,
-   "submitted": "149818",
+   "submitted": "149955",
    "score": null,
    "notes": "",
    "last_status": "scored",
    "last_score": 61,
-   "scored_at": "2026-12-07 19:52"
+   "scored_at": "2026-12-07 19:52",
+   "submitted_history": [
+    "149818"
+   ],
+   "handled_at": "2026-12-07 19:58",
+   "quota_used": 3,
+   "improve_note": "v2: 去占位符+新引擎(trend_engine/slidespec+evidence_map)"
   },
   "ppt-6ad93034": {
    "title": "Academic Presentation Generation and Editing",
