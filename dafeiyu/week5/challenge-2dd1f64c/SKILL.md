@@ -20,34 +20,34 @@ description: 文献筛选与智能排序。多信号显式加权排序（相关�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：加权打分（0请求）
 ```bash
-python <SKILL_DIR>/scripts/ranking_engine.py --score <记录集.json> > /app/work/scored.json
+python /skills/weekly-skill/scripts/ranking_engine.py --score <记录集.json> > /app/work/scored.json
 ```
 relevance_terms 由模型按研究问题提供（1次请求），打分本身0请求。
 
 ### 阶段 2：分层标签（0请求）
 ```bash
-python <SKILL_DIR>/scripts/ranking_engine.py --label /app/work/scored.json > /app/work/labeled.json
+python /skills/weekly-skill/scripts/ranking_engine.py --label /app/work/scored.json > /app/work/labeled.json
 ```
 
 ### 阶段 3：冲突处理（0请求）
 ```bash
-python <SKILL_DIR>/scripts/ranking_engine.py --conflicts /app/work/scored.json > /app/work/conflicts.json
+python /skills/weekly-skill/scripts/ranking_engine.py --conflicts /app/work/scored.json > /app/work/conflicts.json
 ```
 
 ### 阶段 4：优先级解释（0请求）
 ```bash
-python <SKILL_DIR>/scripts/ranking_engine.py --explain /app/work/scored.json > /app/work/explain.json
+python /skills/weekly-skill/scripts/ranking_engine.py --explain /app/work/scored.json > /app/work/explain.json
 ```
 
 ### 阶段 5：成文与交付（约1-2次模型请求）
 模型复核 exclude_candidate 边界案例；组装 result.json（合并 output_contract + case_id）。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ranking-report.md --require "排序|rank|权重|weight,标签|label|分层,冲突|conflict,解释|explain|理由" --names "score,label,conflicts,explain"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ranking-report.md --require "权重显式,分层标签,相关性三档,冲突不掩盖" --names "case.json,00_inventory.txt,scored.json,labeled.json"
 ```
 
 ## 异常处置速查

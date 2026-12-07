@@ -6,14 +6,14 @@ description: PPT生成（内容取舍/页序/叙事角色）与编辑（压缩/�
 # ppt-gen-edit-forge
 
 ## 核心原则（不可违反）
-1. **面生成**：从正文/结果段/提纲出发做内容取舍与页序规划；每页明确叙事角色。
-2. **容编辑**：压缩/扩写/换受众（导师/评审/同行）/换语言改写；术语/符号与论文一致。
-3. **表插入**：还原图表处理图注/编号/单位/引用；有底层数据才可重绘，否则只引用原图。
-4. **稿迭代**：多轮修改版本可比对——每轮改了什么/为什么/改坏如何回退（rollback_point）。
+1. **页面生成**：从正文/结果段/提纲出发做内容取舍与页序规划；每页明确叙事角色。
+2. **内容编辑**：压缩/扩写/换受众（导师/评审/同行）/换语言改写；术语/符号与论文一致。
+3. **图表插入**：还原图表处理图注/编号/单位/引用；有底层数据才可重绘，否则只引用原图。
+4. **文稿迭代**：多轮修改版本可比对——每轮改了什么/为什么/改坏如何回退（rollback_point）。
 5. **脚本先行**：edit/fit-template 恒为0模型请求。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -26,7 +26,7 @@ description: PPT生成（内容取舍/页序/叙事角色）与编辑（压缩/�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ppt-gen-edit-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ppt-gen-edit-forge.md --require "页面生成,内容编辑,图表插入,文稿迭代" --names "case.json,paper.json,slides.json,ops.json"
 ```
 
 ## 异常处置速查

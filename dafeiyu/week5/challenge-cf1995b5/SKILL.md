@@ -6,13 +6,13 @@ description: 实验方案生成与优化：假设与变量（目标→可检验�
 # plan-gen-forge
 
 ## 核心原则（不可违反）
-1. **与变量**：研究目标拆可检验假设；变量操作定义/测量方式/单位/取值范围；自变量/因变量/混杂因素明确（plan_engine --variables）。
+1. **假设与变量**：研究目标拆可检验假设；变量操作定义/测量方式/单位/取值范围；自变量/因变量/混杂因素明确（plan_engine --variables）。
 2. **对照组**：空白/阳性/阴性/剂量梯度设计；每个对照排除哪一类混杂说明；避免只有一组对照或对照与目标不匹配（plan_engine --controls）。
-3. **备材料**：步骤绑定具体设备型号/量程/耗材规格/试剂信息；可替代项与不可替代项标注（plan_engine --resources）。
+3. **设备材料**：步骤绑定具体设备型号/量程/耗材规格/试剂信息；可替代项与不可替代项标注（plan_engine --resources）。
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -24,7 +24,7 @@ description: 实验方案生成与优化：假设与变量（目标→可检验�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/plan-gen-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/plan-gen-forge.md --require "假设与变量,对照组,设备材料,脚本先行" --names "case.json,goal.json,design.json,proposal.json"
 ```
 
 ## 异常处置速查

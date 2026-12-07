@@ -6,13 +6,13 @@ description: 实验参数优化建议：域约束（设备手册/材料规格/�
 # param-optimize-forge
 
 ## 核心原则（不可违反）
-1. **域约束**：设备手册/材料规格/安全阈值/历史实验抽出参数上下限/步进/互斥关系——可判定可行域，非笼统经验值（stats_viz --paramdomain）。
-2. **理建模**：响应指标口径/单位/测量方法/可接受波动；历史拟合/代理模型/经验规则来源声明；预测不确定性披露（stats_viz --searchplan 不确定性字段）。
-3. **索策略**：网格/序贯/贝叶斯/分阶段筛选选择；初始点选择/每轮补点/上轮结果调整（stats_viz --searchplan）。
+1. **可行域约束**：设备手册/材料规格/安全阈值/历史实验抽出参数上下限/步进/互斥关系——可判定可行域，非笼统经验值（stats_viz --paramdomain）。
+2. **响应建模**：响应指标口径/单位/测量方法/可接受波动；历史拟合/代理模型/经验规则来源声明；预测不确定性披露（stats_viz --searchplan 不确定性字段）。
+3. **搜索策略**：网格/序贯/贝叶斯/分阶段筛选选择；初始点选择/每轮补点/上轮结果调整（stats_viz --searchplan）。
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -23,7 +23,7 @@ description: 实验参数优化建议：域约束（设备手册/材料规格/�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/param-optimize-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/param-optimize-forge.md --require "可行域约束,响应建模,搜索策略,脚本先行" --names "case.json,specs.json,domain.json,result.json"
 ```
 
 ## 异常处置速查

@@ -6,13 +6,13 @@ description: 引用与事实核验：支持判定（完整/部分/不支持/无�
 # cite-fact-check-forge
 
 ## 核心原则（不可违反）
-1. **持判定**：四档支持判定；"结论超出引文范围"的过度推断识别——主题相关≠支持（verify_engine --support）。
-2. **可靠性**：来源等级/出版状态/版本差异/更正与撤稿信息；预印本vs正式版不一致处理（increment_tracker 版本识别逻辑+claim_evidence --checkref）。
-3. **一致性**：正文/表格/图注/摘要间数字/样本量/显著性自洽（review_engine --structure 摘要正文数值核对+--stats）。
+1. **支持判定**：四档支持判定；"结论超出引文范围"的过度推断识别——主题相关≠支持（verify_engine --support）。
+2. **来源可靠性**：来源等级/出版状态/版本差异/更正与撤稿信息；预印本vs正式版不一致处理（increment_tracker 版本识别逻辑+claim_evidence --checkref）。
+3. **一致性核验**：正文/表格/图注/摘要间数字/样本量/显著性自洽（review_engine --structure 摘要正文数值核对+--stats）。
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -24,7 +24,7 @@ description: 引用与事实核验：支持判定（完整/部分/不支持/无�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/cite-fact-check-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/cite-fact-check-forge.md --require "支持判定,来源可靠性,一致性核验,脚本先行" --names "case.json,result.json,cite-fact-check-forge.md"
 ```
 
 ## 异常处置速查

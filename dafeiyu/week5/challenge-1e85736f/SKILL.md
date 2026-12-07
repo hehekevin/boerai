@@ -20,34 +20,34 @@ description: 最新文献发现与追踪。水位快照增量查询（只面向�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：增量对比（0请求）
 ```bash
-python <SKILL_DIR>/scripts/increment_tracker.py --baseline <基线快照.json> <当前快照.json> > /app/work/increment.json
+python /skills/weekly-skill/scripts/increment_tracker.py --baseline <基线快照.json> <当前快照.json> > /app/work/increment.json
 ```
 
 ### 阶段 2：去重键检查（0请求）
 ```bash
-python <SKILL_DIR>/scripts/increment_tracker.py --dedupkeys <当前快照.json> > /app/work/keys.json
+python /skills/weekly-skill/scripts/increment_tracker.py --dedupkeys <当前快照.json> > /app/work/keys.json
 ```
 碰撞记录（同键多记录）→ 人工仲裁队列。
 
 ### 阶段 3：时间窗规则（0请求）
 ```bash
-python <SKILL_DIR>/scripts/increment_tracker.py --window 2026-11-18 2026-11-25 UTC+8
+python /skills/weekly-skill/scripts/increment_tracker.py --window 2026-11-18 2026-11-25 UTC+8
 ```
 
 ### 阶段 4：重试审计（0请求）
 ```bash
-python <SKILL_DIR>/scripts/increment_tracker.py --retrylog <事件日志.json> > /app/work/retry.json
+python /skills/weekly-skill/scripts/increment_tracker.py --retrylog <事件日志.json> > /app/work/retry.json
 ```
 
 ### 阶段 5：成文与交付（约2-3次模型请求 + 0请求）
 模型按三类变更撰写追踪简报（区分新发现/版本更新/撤稿更正）；组装 result.json（合并 output_contract + case_id）。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/tracker-report.md --require "增量|increment|水位|watermark,去重|dedup|键|key,时间窗|window|边界,重试|retry|幂等" --names "increment,keys,window,retry"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/tracker-report.md --require "水位快照,去重键稳定,时间窗固定,重试幂等" --names "case.json,00_inventory.txt,increment.json,keys.json"
 ```
 
 ## 异常处置速查

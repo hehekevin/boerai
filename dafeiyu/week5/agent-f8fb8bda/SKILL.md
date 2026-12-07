@@ -6,13 +6,13 @@ description: 深度研究Agent：问题拆解成可分配子问题清单、检�
 # deep-research-agent-forge
 
 ## 核心原则（不可违反）
-1. **题拆解**：研究对象/机制/方法/时间/比较/证据要求→结构化可分配子问题清单（question_decompose --decompose）。
-2. **索规划**：子问题检索顺序/来源范围/停止条件；前置vs并行；减少重复检索与无边际收益追加（iter_loop --stop）。
-3. **具调用**：检索/抓取/解析/抽取/计算编排——每步输入参数/返回结果/失败重试留痕；中间产物可被下一步复用（sw_agent --plan）。
+1. **问题拆解**：研究对象/机制/方法/时间/比较/证据要求→结构化可分配子问题清单（question_decompose --decompose）。
+2. **检索规划**：子问题检索顺序/来源范围/停止条件；前置vs并行；减少重复检索与无边际收益追加（iter_loop --stop）。
+3. **工具调用**：检索/抓取/解析/抽取/计算编排——每步输入参数/返回结果/失败重试留痕；中间产物可被下一步复用（sw_agent --plan）。
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -24,7 +24,7 @@ description: 深度研究Agent：问题拆解成可分配子问题清单、检�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/deep-research-agent-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/deep-research-agent-forge.md --require "问题拆解,检索规划,工具调用,脚本先行" --names "case.json,steps.json,result.json,deep-research-agent-forge.md"
 ```
 
 ## 异常处置速查

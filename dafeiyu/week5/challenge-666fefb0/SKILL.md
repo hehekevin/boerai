@@ -19,34 +19,34 @@ description: 文献与资料自动分类。目录层级分类（跨主题主分�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：分类（0请求 + 1次请求补充分类法）
 ```bash
-python <SKILL_DIR>/scripts/classify_engine.py --classify <记录.json> <分类法.json> > /app/work/classified.json
+python /skills/weekly-skill/scripts/classify_engine.py --classify <记录.json> <分类法.json> > /app/work/classified.json
 ```
 分类法树由模型按资料集补充（keywords 由题面上下文定）。
 
 ### 阶段 2：标签生成（0请求）
 ```bash
-python <SKILL_DIR>/scripts/classify_engine.py --tags <记录.json> > /app/work/tags.json
+python /skills/weekly-skill/scripts/classify_engine.py --tags <记录.json> > /app/work/tags.json
 ```
 
 ### 阶段 3：自动命名（0请求）
 ```bash
-python <SKILL_DIR>/scripts/classify_engine.py --rename <记录.json> "{authors}_{year}_{title}" > /app/work/names.json
+python /skills/weekly-skill/scripts/classify_engine.py --rename <记录.json> "{authors}_{year}_{title}" > /app/work/names.json
 ```
 
 ### 阶段 4：版本去重（0请求）
 ```bash
-python <SKILL_DIR>/scripts/classify_engine.py --versions <记录.json> > /app/work/versions.json
+python /skills/weekly-skill/scripts/classify_engine.py --versions <记录.json> > /app/work/versions.json
 ```
 
 ### 阶段 5：成文与交付（约1-2次模型请求）
 组装 result.json（合并 output_contract + case_id）。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/classify-report.md --require "分类|classify|层级|taxonomy,标签|tag|粒度,命名|rename|文件名,版本|version|重复|去重" --names "classify,tags,rename,versions"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/classify-report.md --require "分类带依据,标签控粒度,命名有降级,版本防误删" --names "case.json,00_inventory.txt,classified.json,tags.json"
 ```
 
 ## 异常处置速查

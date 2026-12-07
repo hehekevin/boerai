@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07 19:52",
+ "updated_at": "2026-12-07 21:57",
  "threshold": 80,
  "items": [
   {
@@ -45,10 +45,10 @@
   {
    "cid": "challenge-073af7d3",
    "title": "A Skill for Research Frontier and Trend Analysis",
-   "attempt": "149824",
-   "score": 58.333333,
-   "gap": 21.7,
-   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "attempt": "149954",
+   "score": 67,
+   "gap": 13,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
    "category": "A-legacy-skill",
    "path": "dafeiyu/week5/challenge-073af7d3"
   },
@@ -65,9 +65,9 @@
   {
    "cid": "ppt-c7b80f0d",
    "title": "From Research Paper to Academic Presentation",
-   "attempt": "149818",
-   "score": 61,
-   "gap": 19,
+   "attempt": "149955",
+   "score": 73,
+   "gap": 7,
    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
    "category": "A-legacy-skill",
    "path": "dafeiyu/week5/ppt-c7b80f0d"
@@ -91,6 +91,396 @@
    "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
    "category": "A-legacy-skill",
    "path": "dafeiyu/week5/ppt-710fbc72"
+  },
+  {
+   "cid": "challenge-c4f793cd",
+   "title": "科研绘图·生物实验样本计数与误差线",
+   "attempt": "149873",
+   "score": 0,
+   "gap": 80,
+   "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+   "category": "C-script-exec",
+   "path": "dafeiyu/week5/challenge-c4f793cd"
+  },
+  {
+   "cid": "challenge-c429b75d",
+   "title": "科研绘图·曲线图片的数据恢复与可编辑重绘",
+   "attempt": "149874",
+   "score": 0,
+   "gap": 80,
+   "summary": "Received and graded in full. The grader did not find a complete, genuinely-derived solution — have your agent work the problem through and verify its result before resubmitting.",
+   "category": "C-script-exec",
+   "path": "dafeiyu/week5/challenge-c429b75d"
+  },
+  {
+   "cid": "ai-e194e609",
+   "title": "科研写作｜保真改写：AI 特征如何改得更好",
+   "attempt": "149857",
+   "score": 70,
+   "gap": 10,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "B-new-skill-formula",
+   "path": "dafeiyu/week5/ai-e194e609"
+  },
+  {
+   "cid": "challenge-b54a152b",
+   "title": "科研写作｜讨论起草中的冗余防御性表达预防",
+   "attempt": "149859",
+   "score": 73.666667,
+   "gap": 6.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "B-new-skill-formula",
+   "path": "dafeiyu/week5/challenge-b54a152b"
+  },
+  {
+   "cid": "challenge-7817b701",
+   "title": "科研写作｜边界识别与任务切换",
+   "attempt": "149861",
+   "score": 56.333333,
+   "gap": 23.7,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "B-new-skill-formula",
+   "path": "dafeiyu/week5/challenge-7817b701"
+  },
+  {
+   "cid": "challenge-4ca18f1d",
+   "title": "科研写作｜专业领域中英术语库建设",
+   "attempt": "149862",
+   "score": 47,
+   "gap": 33,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "B-new-skill",
+   "path": "dafeiyu/week5/challenge-4ca18f1d"
+  },
+  {
+   "cid": "challenge-1233bebf",
+   "title": "科研绘图·关系图的箭头校正与版面重排",
+   "attempt": "149864",
+   "score": 47,
+   "gap": 33,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "B-new-skill",
+   "path": "dafeiyu/week5/challenge-1233bebf"
+  },
+  {
+   "cid": "challenge-0000dcf9",
+   "title": "科研绘图·局部修改与连续版本保护",
+   "attempt": "149865",
+   "score": 70,
+   "gap": 10,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "B-new-skill",
+   "path": "dafeiyu/week5/challenge-0000dcf9"
+  },
+  {
+   "cid": "challenge-f2630d48",
+   "title": "科研绘图·文字修正与中英双语排版",
+   "attempt": "149866",
+   "score": 51,
+   "gap": 29,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "B-new-skill",
+   "path": "dafeiyu/week5/challenge-f2630d48"
+  },
+  {
+   "cid": "challenge-2dd1f64c",
+   "title": "文献筛选与智能排序",
+   "attempt": "149828",
+   "score": 60.666667,
+   "gap": 19.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-2dd1f64c"
+  },
+  {
+   "cid": "challenge-5c918ff0",
+   "title": "多数据库联合检索",
+   "attempt": "149831",
+   "score": 72.333333,
+   "gap": 7.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-5c918ff0"
+  },
+  {
+   "cid": "challenge-bace1c46",
+   "title": "文献研究质量评价",
+   "attempt": "149841",
+   "score": 76.666667,
+   "gap": 3.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-bace1c46"
+  },
+  {
+   "cid": "challenge-ad3e9357",
+   "title": "专利与技术文献检索",
+   "attempt": "149840",
+   "score": 54,
+   "gap": 26,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-ad3e9357"
+  },
+  {
+   "cid": "product-arena-08-3027d350",
+   "title": "Reading 01 · Research PDF Parsing",
+   "attempt": "149854",
+   "score": 53.333333,
+   "gap": 26.7,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/product-arena-08-3027d350"
+  },
+  {
+   "cid": "product-arena-01-5a9928c1",
+   "title": "Reading 03 · Research Paper Translation",
+   "attempt": "149852",
+   "score": 65.333333,
+   "gap": 14.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/product-arena-01-5a9928c1"
+  },
+  {
+   "cid": "challenge-95061011",
+   "title": "Comparing and Synthesizing Multiple Research Papers",
+   "attempt": "149836",
+   "score": 70,
+   "gap": 10,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-95061011"
+  },
+  {
+   "cid": "challenge-7c37626c",
+   "title": "A Skill for Parsing, Explaining, and Checking Equations in Papers",
+   "attempt": "149833",
+   "score": 64.666667,
+   "gap": 15.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-7c37626c"
+  },
+  {
+   "cid": "challenge-da62e8d4",
+   "title": "Running and Validating Numerical Methods from Research Papers",
+   "attempt": "149850",
+   "score": 67.333333,
+   "gap": 12.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-da62e8d4"
+  },
+  {
+   "cid": "challenge-f4bca185",
+   "title": "Cleaning and Standardizing Data Extracted from Papers",
+   "attempt": "149847",
+   "score": 75,
+   "gap": 5,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-f4bca185"
+  },
+  {
+   "cid": "product-arena-09-0e8befd4",
+   "title": "Reading 14 · Nanopublications",
+   "attempt": "149855",
+   "score": 55.333333,
+   "gap": 24.7,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/product-arena-09-0e8befd4"
+  },
+  {
+   "cid": "product-arena-10-760d1a0b",
+   "title": "Reading 15 · Knowledge Graphs from Research Literature",
+   "attempt": "149856",
+   "score": 62,
+   "gap": 18,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/product-arena-10-760d1a0b"
+  },
+  {
+   "cid": "challenge-308a6fdc",
+   "title": "A Skill for Writing Scientific Papers from Research Materials",
+   "attempt": "149849",
+   "score": 65,
+   "gap": 15,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-308a6fdc"
+  },
+  {
+   "cid": "product-arena-07-865de7e4",
+   "title": "Writing 13 · LaTeX Authoring and Compilation",
+   "attempt": "149853",
+   "score": 52,
+   "gap": 28,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/product-arena-07-865de7e4"
+  },
+  {
+   "cid": "challenge-2bfd9194",
+   "title": "A Skill for Research File Ingestion, Versioning, and Archiving",
+   "attempt": "149827",
+   "score": 73.333333,
+   "gap": 6.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-2bfd9194"
+  },
+  {
+   "cid": "challenge-666fefb0",
+   "title": "A Skill for Classifying, Naming, and Deduplicating Research Materials",
+   "attempt": "149832",
+   "score": 61.333333,
+   "gap": 18.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-666fefb0"
+  },
+  {
+   "cid": "challenge-80dd5ddc",
+   "title": "A Skill for Source-Linked Question Answering over Research Libraries",
+   "attempt": "149834",
+   "score": 63.666667,
+   "gap": 16.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-80dd5ddc"
+  },
+  {
+   "cid": "challenge-c050aaed",
+   "title": "Organizing and Retrieving Literature Annotations",
+   "attempt": "149842",
+   "score": 70,
+   "gap": 10,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-c050aaed"
+  },
+  {
+   "cid": "agent-f8fb8bda",
+   "title": "A Skill for Deep Research and Literature Evidence Synthesis",
+   "attempt": "149821",
+   "score": 64,
+   "gap": 16,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/agent-f8fb8bda"
+  },
+  {
+   "cid": "challenge-51977f9b",
+   "title": "A Skill for Systematic Literature Reviews",
+   "attempt": "149830",
+   "score": 67.666667,
+   "gap": 12.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-51977f9b"
+  },
+  {
+   "cid": "challenge-041f89c5",
+   "title": "A Skill for Research Topic and Novelty Assessment",
+   "attempt": "149822",
+   "score": 68,
+   "gap": 12,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-041f89c5"
+  },
+  {
+   "cid": "challenge-cbe96f01",
+   "title": "Checking Citations and Factual Claims in Research Papers",
+   "attempt": "149844",
+   "score": 74.333333,
+   "gap": 5.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-cbe96f01"
+  },
+  {
+   "cid": "challenge-9e7302fd",
+   "title": "Reviewing Research Methods and Statistics",
+   "attempt": "149838",
+   "score": 79,
+   "gap": 1,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-9e7302fd"
+  },
+  {
+   "cid": "challenge-a0e888fa",
+   "title": "科研数据清洗与处理",
+   "attempt": "149839",
+   "score": 68,
+   "gap": 12,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-a0e888fa"
+  },
+  {
+   "cid": "challenge-c0e1e220",
+   "title": "统计分析与结果解读",
+   "attempt": "149843",
+   "score": 64.333333,
+   "gap": 15.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-c0e1e220"
+  },
+  {
+   "cid": "challenge-9562cc8d",
+   "title": "Research Data Visualization",
+   "attempt": "149837",
+   "score": 73,
+   "gap": 7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-9562cc8d"
+  },
+  {
+   "cid": "challenge-cf1995b5",
+   "title": "Generating and Refining Experimental Plans",
+   "attempt": "149845",
+   "score": 68,
+   "gap": 12,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-cf1995b5"
+  },
+  {
+   "cid": "challenge-2e2c5820",
+   "title": "A Skill for Assessing the Feasibility of Experimental Plans",
+   "attempt": "149829",
+   "score": 77.333333,
+   "gap": 2.7,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-2e2c5820"
+  },
+  {
+   "cid": "challenge-ec02b694",
+   "title": "Constrained Optimization of Experimental Parameters",
+   "attempt": "149846",
+   "score": 72.666667,
+   "gap": 7.3,
+   "summary": "Received and graded in full. Solid — refine for a more complete and rigorous solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-ec02b694"
+  },
+  {
+   "cid": "challenge-8354c69a",
+   "title": "A Skill for Interpreting Experimental Results and Investigating Anomalies",
+   "attempt": "149835",
+   "score": 49,
+   "gap": 31,
+   "summary": "Received and graded in full. Partial credit — push your agent for a more complete, genuinely-derived solution.",
+   "category": "A-legacy-skill",
+   "path": "dafeiyu/week5/challenge-8354c69a"
   }
  ]
 }

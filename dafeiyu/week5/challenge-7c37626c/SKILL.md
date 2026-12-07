@@ -19,14 +19,14 @@ description: 公式解析与数学推理。从论文/MathML/XML 中确定性还�
 
 - 输入：`/input/case.json` 与 `/input/task.md`；材料含 `artifacts/publisher-source.xml`（出版商 XML 原样副本）与 `artifacts/source-formulas.xml`（公式节点子集，保留 MathML 与来源 ID）时优先使用；实际文件为准，不凭标签假设。
 - 工作目录 `/app/work`，输出 `/app/output`。
-- 资源以 `<SKILL_DIR>` 指代；找不到时 `find / -maxdepth 4 -name "math_audit.py" 2>/dev/null`。
+- 资源以 `/skills/weekly-skill` 指代；找不到时 `find / -maxdepth 4 -name "math_audit.py" 2>/dev/null`。
 
 ## 工作流程（五阶段）
 
 ### 阶段 0：盘点（约 1 次模型请求）
 
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 确认 case_id、output_contract、材料清单；**重点找 XML/MathML 类文件**。判断本案例属于哪类：有公式表示（走完整流程）/ 无公式表示（走缺失分支）。
@@ -34,7 +34,7 @@ python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inven
 ### 阶段 1：公式目录（0 次模型请求）
 
 ```bash
-python <SKILL_DIR>/scripts/math_audit.py --mathml <artifacts/source-formulas.xml> --out /app/work/catalog.json
+python /skills/weekly-skill/scripts/math_audit.py --mathml <artifacts/source-formulas.xml> --out /app/work/catalog.json
 ```
 
 产出公式目录：`[{id, order, linear, symbols[]}]`——MathML 线性化（mfrac→(a)/(b)、msub→x_{i}、msup→x^{2}），符号集自动抽取。XML 缺失时：从 PDF/文本层抽取行间公式（等号/编号 (N) 行），标注 `source=pdf-text` 且置信度降级。
@@ -42,8 +42,8 @@ python <SKILL_DIR>/scripts/math_audit.py --mathml <artifacts/source-formulas.xml
 ### 阶段 2：变量表（0 次模型请求 + 1–2 次模型请求）
 
 ```bash
-python <SKILL_DIR>/scripts/math_audit.py --vars <材料...> --out /app/work/vardefs.json
-python <SKILL_DIR>/scripts/math_audit.py --crosscheck --catalog /app/work/catalog.json --varfile /app/work/vardefs.json
+python /skills/weekly-skill/scripts/math_audit.py --vars <材料...> --out /app/work/vardefs.json
+python /skills/weekly-skill/scripts/math_audit.py --crosscheck --catalog /app/work/catalog.json --varfile /app/work/vardefs.json
 ```
 
 正则抽取变量定义句（x is / where x= / x 为 / x 表示）→ 交叉核对：公式中出现但无定义的符号 → 逐个清单（模型仅在此时介入：在原文中语义确认或判为缺失）。输出变量表：`[{symbol, meaning, source, class: 原文定义|上下文推断|常识补充, unit?, range?}]`。
@@ -53,7 +53,7 @@ python <SKILL_DIR>/scripts/math_audit.py --crosscheck --catalog /app/work/catalo
 - **推导分步**：对目标公式写编号步骤：每步 = 输入（前步/式(N)）+ 操作（代数变形/代入/近似）+ 输出 + 假设与边界条件。
 - **数值代入**：对可计算公式，
   ```bash
-  python <SKILL_DIR>/scripts/math_audit.py --numeric "(3.18-1.42)/1.42*100"
+  python /skills/weekly-skill/scripts/math_audit.py --numeric "(3.18-1.42)/1.42*100"
   ```
   中间值逐条记录；与原文声称值比对 → 一致 / conflict（符号/单位/数量级，写明差异与可能原因）。单位不一致只标记不换算。
 
@@ -62,7 +62,7 @@ python <SKILL_DIR>/scripts/math_audit.py --crosscheck --catalog /app/work/catalo
 组装 `/app/output/result.json`（合并 output_contract 全部字段与 case_id）：公式目录（线性化 + 来源 ID）、变量表、推导步骤、代入核验记录、gaps（无定义符号）/ conflicts（复算不符）/ anomalies；C02 类缺失案例 status=partial + `insufficient_evidence: true` 并写明缺什么。核验：
 
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/formula-report.md --require "公式|formula|mathml|linear,变量|variable|符号|symbol,代入|numeric|复算" --names "formulas,vars,numeric"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/formula-report.md --require "认得准,讲得清,不按常识猜,推得顺" --names "case.json,task.md,00_inventory.txt,catalog.json"
 ```
 
 主产物 `/app/output/formula-report.md`：每条公式 → LaTeX/线性化 + 变量表 + 推导步骤 + 代入结果，全部带来源锚点。

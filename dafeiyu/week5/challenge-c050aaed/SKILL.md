@@ -15,7 +15,7 @@ description: 阅读批注与知识沉淀。批注提取（载体/页码/坐标/�
 
 ## 运行环境约定
 
-- 输入 `/input/case.json` 与 `/input/task.md`；材料以实际路径为准。工作目录 `/app/work`，输出 `/app/output`。引擎以 `<SKILL_DIR>` 指代。
+- 输入 `/input/case.json` 与 `/input/task.md`；材料以实际路径为准。工作目录 `/app/work`，输出 `/app/output`。引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 
@@ -31,7 +31,7 @@ description: 阅读批注与知识沉淀。批注提取（载体/页码/坐标/�
 组装 `/app/output/result.json`（合并 output_contract 全部字段与 case_id）。核验：
 
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/annot-forge.md --require "原则关键词,流程关键词,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/annot-forge.md --require "批注提取,批注类型区分不混为一类,笔记结构化,知识关联" --names "case.json,task.md,ann.json,notes.json"
 ```
 
 主产物 `/app/output/annot-forge.md`：每条结论带锚点。

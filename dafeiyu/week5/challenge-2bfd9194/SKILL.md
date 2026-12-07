@@ -7,13 +7,13 @@ description: 科研资料库与文件管理：批量上传（哈希一致/断点
 
 ## 核心原则（不可违反）
 1. **件上传**：批量/断点续传/大文件/特殊字符/压缩包展开；入库文件与源文件哈希一致（sha256逐个核对）。
-2. **录组织**：按项目/年份/数据类型约定生成目录树；归位/去重/空目录清理/命名规范化（classify_engine --rename）。
-3. **据维护**：从文件名/内容/伴随表格/人工补录抽取字段形成结构化清单，字段出处保留（clean_engine --normalize trace）。
-4. **本管理**：内容哈希+修改时间重建版本链；明确谁替代谁、差异在哪——归档不删除（classify_engine --versions）。
+2. **目录组织**：按项目/年份/数据类型约定生成目录树；归位/去重/空目录清理/命名规范化（classify_engine --rename）。
+3. **数据维护**：从文件名/内容/伴随表格/人工补录抽取字段形成结构化清单，字段出处保留（clean_engine --normalize trace）。
+4. **版本管理**：内容哈希+修改时间重建版本链；明确谁替代谁、差异在哪——归档不删除（classify_engine --versions）。
 5. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -26,7 +26,7 @@ description: 科研资料库与文件管理：批量上传（哈希一致/断点
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/lib-manager-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/lib-manager-forge.md --require "件上传,目录组织,数据维护,版本管理" --names "case.json,result.json,lib-manager-forge.md"
 ```
 
 ## 异常处置速查

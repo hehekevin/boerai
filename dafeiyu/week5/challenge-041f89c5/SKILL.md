@@ -15,7 +15,7 @@ description: 科研选题与创新性评估。研究问题定义（对象/变量
 
 ## 运行环境约定
 
-- 输入 `/input/case.json` 与 `/input/task.md`；材料以实际路径为准。工作目录 `/app/work`，输出 `/app/output`。引擎以 `<SKILL_DIR>` 指代。
+- 输入 `/input/case.json` 与 `/input/task.md`；材料以实际路径为准。工作目录 `/app/work`，输出 `/app/output`。引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 
@@ -31,7 +31,7 @@ description: 科研选题与创新性评估。研究问题定义（对象/变量
 组装 `/app/output/result.json`（合并 output_contract 全部字段与 case_id）。核验：
 
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/novelty-assess-forge.md --require "原则关键词,流程关键词,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/novelty-assess-forge.md --require "问题定义,比较矩阵,创新点判定,可行性" --names "case.json,task.md,papers.json,matrix.json"
 ```
 
 主产物 `/app/output/novelty-assess-forge.md`：每条结论带锚点。

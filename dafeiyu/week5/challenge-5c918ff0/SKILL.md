@@ -20,7 +20,7 @@ description: 多数据库联合检索。按各库语法方言安排查询（不�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：字段标准化（0请求）
@@ -28,13 +28,13 @@ python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inven
 
 ### 阶段 2：合并与去重（0请求）
 ```bash
-python <SKILL_DIR>/scripts/multidb_engine.py --merge /app/work/normalized.json > /app/work/merged.json
+python /skills/weekly-skill/scripts/multidb_engine.py --merge /app/work/normalized.json > /app/work/merged.json
 ```
 合并键：DOI优先，无DOI用标题归一化前60字；每字段记录 field_merge_log（field_priority/conflict_resolved/all_missing）。
 
 ### 阶段 3：降级报告（0请求）
 ```bash
-python <SKILL_DIR>/scripts/multidb_engine.py --degrade /app/work/dbs.json
+python /skills/weekly-skill/scripts/multidb_engine.py --degrade /app/work/dbs.json
 ```
 逐库 status（ok/failed/rate_limited）+ gap 说明 + action。
 
@@ -44,7 +44,7 @@ python <SKILL_DIR>/scripts/multidb_engine.py --degrade /app/work/dbs.json
 ### 阶段 5：交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：normalized、merged（含 merge_log）、provenance、degrade 报告、gaps/anomalies、status。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/multidb-report.md --require "映射|mapping|标准化,合并|merge|去重|dedup,来源|provenance|回溯,降级|degrade|失败|缺口" --names "mapping,merge,provenance,degrade"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/multidb-report.md --require "不机械复制查询,字段标准化,合并留裁决,来源回溯" --names "case.json,00_inventory.txt,normalized.json,merged.json"
 ```
 
 ## 异常处置速查

@@ -6,13 +6,13 @@ description: 实验结果解释与异常分析：结果趋势（走势/拐点/�
 # anomaly-triage-forge
 
 ## 核心原则（不可违反）
-1. **果趋势**：单/多指标走势/拐点/平台期/偏离幅度判断；说明依据的区间/对照/拟合方式（stats_viz --descriptive + plan_engine --anomaly）。
-2. **异常点**：样本/批次/通道/孔位/时间点维度定位；异常程度/判定阈值/与对照或重复的偏离关系（stats_viz --anomaly）。
-3. **能原因**：按证据强度排序的原因候选清单；每条标支持证据/排除证据；把相关误当因果的风险标注（stats_viz --causes）。
+1. **结果趋势**：单/多指标走势/拐点/平台期/偏离幅度判断；说明依据的区间/对照/拟合方式（stats_viz --descriptive + plan_engine --anomaly）。
+2. **异常点定位**：样本/批次/通道/孔位/时间点维度定位；异常程度/判定阈值/与对照或重复的偏离关系（stats_viz --anomaly）。
+3. **可能原因**：按证据强度排序的原因候选清单；每条标支持证据/排除证据；把相关误当因果的风险标注（stats_viz --causes）。
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -24,7 +24,7 @@ description: 实验结果解释与异常分析：结果趋势（走势/拐点/�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/anomaly-triage-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/anomaly-triage-forge.md --require "结果趋势,异常点定位,可能原因,脚本先行" --names "case.json,data.json,result.json,anomaly-triage-forge.md"
 ```
 
 ## 异常处置速查

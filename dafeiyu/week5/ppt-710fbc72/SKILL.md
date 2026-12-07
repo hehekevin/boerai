@@ -6,14 +6,14 @@ description: 母版/版式/占位符识别与正确套用（缺失替代）、�
 # ppt-template-forge
 
 ## 核心原则（不可违反）
-1. **板套用**：识别母版/版式/占位符结构；内容写入正确版式；保留主题字体与主题色；占位符缺失→正文版式替代并记录。
-2. **式约束**：固定版心内定位对齐；文本框溢出/标题过长/多图并排/跨页一致——可解释的字号间距阶梯（28/18/12）。
-3. **体颜色**：中英文字体搭配、字号层级、主题色与强调色、对比度与印刷可读性；字体缺失回退记录防错乱。
-4. **表适配**：等比缩放或裁切保留坐标轴图例可读；统一编号与正文引用；矢量位图混排。
+1. **模板套用**：识别母版/版式/占位符结构；内容写入正确版式；保留主题字体与主题色；占位符缺失→正文版式替代并记录。
+2. **版式约束**：固定版心内定位对齐；文本框溢出/标题过长/多图并排/跨页一致——可解释的字号间距阶梯（28/18/12）。
+3. **字体颜色**：中英文字体搭配、字号层级、主题色与强调色、对比度与印刷可读性；字体缺失回退记录防错乱。
+4. **图表适配**：等比缩放或裁切保留坐标轴图例可读；统一编号与正文引用；矢量位图混排。
 5. **脚本先行**：fit-template 恒为0模型请求。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -24,7 +24,7 @@ description: 母版/版式/占位符识别与正确套用（缺失替代）、�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ppt-template-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/ppt-template-forge.md --require "模板套用,版式约束,字体颜色,图表适配" --names "case.json,slides.json,template.json,result.json"
 ```
 
 ## 异常处置速查

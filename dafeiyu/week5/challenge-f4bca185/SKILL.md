@@ -19,33 +19,33 @@ description: 文献数据清洗与标准化。编号规则库（R1-R4含优先�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：字段规范化（0请求）
 ```bash
-python <SKILL_DIR>/scripts/clean_engine.py --normalize <记录.json> > /app/work/normalized.json
+python /skills/weekly-skill/scripts/clean_engine.py --normalize <记录.json> > /app/work/normalized.json
 ```
 
 ### 阶段 2：单位换算（0请求）
 ```bash
-python <SKILL_DIR>/scripts/clean_engine.py --units <数值清单.json> > /app/work/units.json
+python /skills/weekly-skill/scripts/clean_engine.py --units <数值清单.json> > /app/work/units.json
 ```
 
 ### 阶段 3：可解释合并（0请求）
 ```bash
-python <SKILL_DIR>/scripts/clean_engine.py --merge /app/work/normalized.json > /app/work/merged.json
+python /skills/weekly-skill/scripts/clean_engine.py --merge /app/work/normalized.json > /app/work/merged.json
 ```
 
 ### 阶段 4：追溯审计（0请求）
 ```bash
-python <SKILL_DIR>/scripts/clean_engine.py --trace /app/work/normalized.json
+python /skills/weekly-skill/scripts/clean_engine.py --trace /app/work/normalized.json
 ```
 
 ### 阶段 5：成文与交付（约1-2次模型请求）
 模型复核 needs_manual 单位与合并边界；组装 result.json（合并 output_contract + case_id）。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/cleaning-report.md --require "规则|rule|编号|R\d,换算|unit|单位|公式,合并|merge|键|key,追溯|trace|回溯" --names "rules,units,merge,trace"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/cleaning-report.md --require "规得齐,换得准,未收录单位不改值,合得对" --names "case.json,00_inventory.txt,normalized.json,units.json"
 ```
 
 ## 异常处置速查

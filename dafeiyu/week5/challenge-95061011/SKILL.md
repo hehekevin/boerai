@@ -20,23 +20,23 @@ description: 多文档比较与整合。共同字段定义统一后逐篇抽取�
 
 ### 阶段 0：盘点（1次请求）
 ```bash
-python <SKILL_DIR>/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
+python /skills/weekly-skill/scripts/inspect_case.py /input/case.json > /app/work/00_inventory.txt
 ```
 
 ### 阶段 1：统一字段抽取（约2-3次模型请求 + 0请求建矩阵）
 按七字段定义逐篇抽取（模型），写成 papers.json（每字段带取值规则与原文位置）；建矩阵：
 ```bash
-python <SKILL_DIR>/scripts/compare_matrix.py --matrix /app/work/papers.json > /app/work/matrix.json
+python /skills/weekly-skill/scripts/compare_matrix.py --matrix /app/work/papers.json > /app/work/matrix.json
 ```
 
 ### 阶段 2：可比性判定（0请求）
 ```bash
-python <SKILL_DIR>/scripts/compare_matrix.py --comparable /app/work/matrix.json > /app/work/comparable.json
+python /skills/weekly-skill/scripts/compare_matrix.py --comparable /app/work/matrix.json > /app/work/comparable.json
 ```
 
 ### 阶段 3：冲突归因（0请求）
 ```bash
-python <SKILL_DIR>/scripts/compare_matrix.py --conflicts /app/work/matrix.json > /app/work/conflicts.json
+python /skills/weekly-skill/scripts/compare_matrix.py --conflicts /app/work/matrix.json > /app/work/conflicts.json
 ```
 方向冲突的归因候选由模型按原文裁决（条件差异具体是什么）。
 
@@ -46,7 +46,7 @@ python <SKILL_DIR>/scripts/compare_matrix.py --conflicts /app/work/matrix.json >
 ### 阶段 5：交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）。核验：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/compare-report.md --require "对齐|align|字段|field|矩阵|matrix,口径|unit|metric|随值,冲突|conflict|归因|attribution,回|locate|位置|source" --names "align,caliber,conflicts,backlink"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/compare-report.md --require "对得齐,填得准,说得清,查得回" --names "case.json,00_inventory.txt,papers.json,matrix.json"
 ```
 
 ## 异常处置速查

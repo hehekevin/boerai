@@ -12,7 +12,7 @@ description: 文献研究质量评价：量维度条目化（设计/样本/测�
 4. **脚本先行**。
 
 ## 运行环境约定
-输入 `/input/case.json`；输出 `/app/output`；引擎以 `<SKILL_DIR>` 指代。
+输入 `/input/case.json`；输出 `/app/output`；引擎以 `/skills/weekly-skill` 指代。
 
 ## 工作流程
 ### 阶段0 盘点（1请求）
@@ -23,7 +23,7 @@ description: 文献研究质量评价：量维度条目化（设计/样本/测�
 ### 交付（0请求）
 组装 `/app/output/result.json`（合并 output_contract + case_id）：
 ```bash
-python <SKILL_DIR>/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/quality-bias-forge.md --require "原则关键词1,原则关键词2,异常关键词" --names "p1,p2,p3"
+python /skills/weekly-skill/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --manuscript /app/output/quality-bias-forge.md --require "量维度,据定位,倚风险,脚本先行" --names "case.json,doc.json,result.json,quality-bias-forge.md"
 ```
 
 ## 异常处置速查
