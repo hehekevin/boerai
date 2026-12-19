@@ -1,0 +1,126 @@
+{
+  "case_id": "demo-selftest-001",
+  "research_question": "随机对照试验中，机器学习辅助的乳腺癌筛查对 40-70 岁女性诊断准确性的影响",
+  "inclusion_criteria": [
+    "population: women aged 40-70",
+    "intervention: machine learning based screening mammography",
+    "design: randomized controlled trial or original research"
+  ],
+  "date_range": {
+    "from": 2018,
+    "to": 2025
+  },
+  "top_k": 3,
+  "output_contract": {
+    "case_id": "case id",
+    "ranking": "ranked list",
+    "decisions": "all decisions",
+    "review_queue": "human review queue",
+    "conflicts": "conflict log",
+    "status": "run status",
+    "uncertainty": "limits",
+    "summary": "counts"
+  },
+  "candidates": [
+    {
+      "id": "p1",
+      "title": "Machine learning assisted screening mammography: a randomized controlled trial in women aged 50-69",
+      "abstract": "We conducted a randomized trial of artificial intelligence based screening mammography in 80000 women aged 50-69. Machine learning detection improved cancer detection rate compared with standard screening. Breast cancer diagnosis accuracy increased.",
+      "year": 2023,
+      "venue": "The Lancet Oncology",
+      "doi": "10.1016/s1470-2045(23)00001-1",
+      "authors": "Smith J, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "p1_pre",
+      "title": "Machine learning assisted screening mammography: a randomized controlled trial in women aged 50-69",
+      "abstract": "Preprint version of the randomized trial of machine learning screening mammography in women aged 50-69 for breast cancer detection.",
+      "year": 2022,
+      "venue": "medRxiv",
+      "doi": "10.1101/2022.01.01.22200001",
+      "authors": "Smith J, et al.",
+      "type": "preprint"
+    },
+    {
+      "id": "p2",
+      "title": "Deep learning mammography screening: a randomized trial of breast cancer detection in women aged 40-70",
+      "abstract": "In this randomized controlled trial, deep learning improved breast cancer detection and reduced false positives in women aged 40-70 undergoing screening mammography. Diagnostic accuracy of artificial intelligence was evaluated.",
+      "year": 2024,
+      "venue": "JAMA",
+      "doi": "10.1001/jama.2024.11111",
+      "authors": "Lee K, et al.",
+      "type": "journal-article",
+      "opinions": [
+        {
+          "reviewer": "r1",
+          "label": "include"
+        },
+        {
+          "reviewer": "r2",
+          "label": "exclude"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Breast cancer screening with artificial intelligence: a cohort study in women aged 40-70",
+      "abstract": "We report a retrospective cohort study of machine learning based mammography screening in women aged 40-70. Diagnostic accuracy and cancer detection of screening were assessed.",
+      "year": 2021,
+      "venue": "Radiology",
+      "doi": "10.1148/radiol.2021.22222",
+      "authors": "Chen L, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "p4",
+      "title": "Machine learning for breast cancer screening in women aged 40-70",
+      "abstract": "",
+      "year": 2022,
+      "venue": "Journal of Cancer Screening",
+      "doi": "10.1000/jcs.2022.001",
+      "authors": "Wang Y, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "p5",
+      "title": "Machine learning screening mammography for breast cancer in women aged 40-70",
+      "abstract": "Machine learning screening mammography was compared with standard screening for breast cancer detection in women aged 40-70; diagnostic accuracy improved.",
+      "year": 2022,
+      "venue": "Journal of Cancer Screening",
+      "doi": "10.1000/jcs.2022.002",
+      "authors": "Wang Y, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "p8",
+      "title": "Machine learning mammography screening for breast cancer in women aged 40-70",
+      "abstract": "",
+      "year": 2023,
+      "venue": "Breast Imaging Review",
+      "doi": "10.1000/bir.2023.009",
+      "authors": "Zhao Q, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "p6",
+      "title": "Deep residual networks for image classification",
+      "abstract": "We propose a deep residual network for general image classification on ImageNet. The architecture enables very deep networks for computer vision tasks.",
+      "year": 2015,
+      "venue": "CVPR",
+      "doi": "10.1000/cvpr.2015.001",
+      "authors": "He K, et al.",
+      "type": "conference-paper"
+    },
+    {
+      "id": "p7",
+      "title": "Machine learning screening mammography in women aged 40-70: a randomized controlled trial",
+      "abstract": "A randomized controlled trial of machine learning screening mammography for breast cancer detection in women aged 40-70 showed improved diagnostic accuracy.",
+      "year": 2012,
+      "venue": "Breast Cancer Research",
+      "doi": "10.1000/bcr.2012.003",
+      "authors": "Old A, et al.",
+      "type": "journal-article"
+    }
+  ]
+}

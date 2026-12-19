@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "screening-rank/1.0 result.json (descriptive schema)",
+  "type": "object",
+  "required": ["schema_version", "case_id", "status", "ranking", "decisions", "method", "coverage"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "screening-rank/1.0"},
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "empty_candidate_set", "error"]},
+    "engine_version": {"type": "string"},
+    "started_at": {"type": "string"}, "finished_at": {"type": "string"},
+    "question": {
+      "type": "object",
+      "properties": {"research_question": {"type": "string"}, "extra": {"type": "array"},
+                     "criteria": {"type": "array"}, "date_range": {"type": "object"}}
+    },
+    "summary": {"type": "object", "description": "计数概览：n_candidates/n_unique/label_counts/review_queue_size/top_k_ids/..."},
+    "query_plan": {"type": "object", "description": "研究问题、概念词、同义词、排除词、设计约束、时间范围、k"},
+    "method": {"type": "object", "description": "engine/version/weights/thresholds/score_formula/tie_break_rule/labels"},
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "group_id", "record_id", "label", "relevance_level", "score",
+                     "relevance_score", "confidence", "reason_codes", "evidence", "rationale"],
+        "properties": {
+          "rank": {"type": "integer"}, "tie_group": {"type": "string"},
+          "group_id": {"type": "string"}, "record_id": {"type": "string"},
+          "original_record_ids": {"type": "array", "items": {"type": "string"}},
+          "title": {"type": "string"}, "year": {"type": ["integer", "null"]},
+          "venue": {"type": "string"}, "doi": {"type": "string"}, "authors": {"type": "string"},
+          "label": {"enum": ["core_evidence", "method_reference", "background", "uncertain", "exclude"]},
+          "label_zh": {"type": "string"},
+          "relevance_level": {"enum": ["direct", "indirect", "irrelevant"]},
+          "relevance_score": {"type": "number", "minimum": 0, "maximum": 1},
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "score_components": {"type": "object"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "criteria_matched": {"type": "array"},
+          "reason_codes": {"type": "array", "items": {"type": "string"}},
+          "evidence": {"type": "array", "items": {"type": "object",
+                        "properties": {"field": {"type": "string"}, "quote": {"type": "string"}}}},
+          "rationale": {"type": "string"},
+          "flags": {"type": "array"}, "in_review_queue": {"type": "boolean"},
+          "in_top_k": {"type": "boolean"}, "duplicate_of": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "top_k": {"type": "array", "description": "前 k 条非排除记录（ranking 子集）"},
+    "decisions": {
+      "type": "array",
+      "description": "每条输入记录一条（含重复成员，duplicate_of 指向规范记录）",
+      "items": {"type": "object", "required": ["record_id", "decision", "reason_codes", "rationale"],
+                "properties": {"record_id": {"type": "string"}, "decision": {"type": "string"},
+                               "is_canonical": {"type": "boolean"}, "duplicate_of": {"type": ["string", "null"]}}}
+    },
+    "review_queue": {"type": "array", "items": {"type": "object",
+      "properties": {"record_id": {"type": "string"}, "priority": {"enum": ["P1", "P2", "P3"]},
+                     "reason_codes": {"type": "array"}, "question_to_resolve": {"type": "string"}}}},
+    "conflicts": {"type": "array", "items": {"type": "object",
+      "properties": {"type": {"type": "string"}, "record_id": {"type": "string"},
+                     "resolution": {"type": "string"}, "escalated": {"type": "boolean"}}}},
+    "merge_log": {"type": "array", "description": "重复/版本合并组：canonical、members、basis、version_rule"},
+    "duplicates": {"type": "array", "description": "非规范成员的 duplicate_of 清单"},
+    "coverage": {"type": "object", "description": "input_records/unique_groups/decisions_written/all_input_records_accounted/label_counts/review_queue_size/top_k"},
+    "evidence_record": {"type": "object", "description": "查询概念 + 每条记录证据与理由码"},
+    "uncertainty": {"type": "array"},
+    "sources": {"type": "array", "description": "输入文件路径、sha1、字节数"},
+    "changes": {"type": "array", "description": "版本/变更记录"},
+    "limits": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array"}, "errors": {"type": "array"},
+    "report_markdown": {"type": "string"},
+    "contract": {"type": "object", "description": "fields_required/fields_written/missing"}
+  }
+}
