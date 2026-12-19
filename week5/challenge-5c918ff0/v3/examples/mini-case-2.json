@@ -1,0 +1,148 @@
+{
+  "case_id": "mini-2-microbiome-immunotherapy",
+  "note": "合成示例（示意），非正式评测案例；仅用于演示模糊去重规则码、三态（not_applicable/unknown）、关键字段缺失仲裁与参考集覆盖率。",
+  "synthetic": true,
+  "base_query": "gut microbiome immunotherapy response melanoma",
+  "research_question": "Does baseline gut microbiome composition predict immunotherapy response in melanoma?",
+  "databases_required": ["pubmed", "europepmc"],
+  "output_contract": {
+    "merged_records": "合并后记录集",
+    "dedup_log": "去重日志",
+    "provenance": "字段级来源",
+    "conflicts_and_arbitration": "冲突与仲裁队列",
+    "coverage": "覆盖率与贡献矩阵",
+    "database_health_and_gaps": "数据库健康与缺口",
+    "query_plan": "查询适配",
+    "uncertainty": "不确定性",
+    "report": "报告"
+  },
+  "databases": {
+    "pubmed": {
+      "status": "ok",
+      "queries": [
+        {"query_id": "pm-q1", "query": "gut microbiome[tiab] immunotherapy response melanoma"}
+      ],
+      "records": [
+        {
+          "id": "p1",
+          "pmid": "35000001",
+          "doi": "10.1136/gut.2021.001",
+          "title": "Gut microbiome composition predicts clinical immunotherapy response in advanced melanoma patients",
+          "authors": ["Routy B", "Gopalakrishnan V"],
+          "year": 2021,
+          "journal": "Gut",
+          "volume": "70",
+          "issue": "4",
+          "pages": "100-110",
+          "type": "journal-article",
+          "abstract": "Baseline gut microbiome predicts response."
+        },
+        {
+          "id": "p2",
+          "pmid": "35000002",
+          "title": "Gut microbiome composition predicts clinical immunotherapy response in advanced melanoma patients cohort",
+          "authors": ["Routy B", "Gopalakrishnan V"],
+          "year": 2021,
+          "journal": "Gut",
+          "type": "journal-article"
+        },
+        {
+          "id": "p3",
+          "doi": "10.1126/science.abc1234",
+          "title": "Fecal microbiota transplantation restores immunotherapy response",
+          "authors": [{"family": "Davar", "given": "D"}],
+          "year": 2021,
+          "journal": "Science",
+          "volume": "371",
+          "pages": "602-609",
+          "type": "journal-article"
+        }
+      ]
+    },
+    "europepmc": {
+      "status": "ok",
+      "queries": [
+        {"query_id": "epmc-q1", "query": "gut microbiome immunotherapy response melanoma"}
+      ],
+      "records": [
+        {
+          "id": "e1",
+          "doi": "10.1136/gut.2021.001",
+          "pmid": "35000001",
+          "title": "Gut microbiome composition predicts clinical immunotherapy response in advanced melanoma patients",
+          "authorString": "Routy B; Gopalakrishnan V",
+          "year": 2021,
+          "journalTitle": "Gut",
+          "abstract": "Multicenter cohort shows baseline microbiome predicts response."
+        },
+        {
+          "id": "e2",
+          "doi": "10.1126/science.abc1234",
+          "title": "Fecal microbiota transplantation restores immunotherapy response",
+          "authors": ["Davar D"],
+          "year": 2021,
+          "journalTitle": "Science",
+          "volume": "371",
+          "pages": "602-609",
+          "abstract": "FMT in refractory melanoma."
+        },
+        {
+          "id": "e3",
+          "title": "Probiotic supplementation during checkpoint inhibitor therapy",
+          "authors": ["Spencer, C"],
+          "year": "in press",
+          "doi": "not-a-doi",
+          "type": "journal-article",
+          "journalTitle": "Clinical Cancer Research"
+        },
+        {
+          "id": "e4",
+          "title": "Retracted: Microbiome modulation in oncology",
+          "authors": ["Lee, J"],
+          "year": 2022,
+          "type": "journal-article",
+          "journalTitle": "Cancer Cell",
+          "retracted": true
+        },
+        {
+          "id": "e5",
+          "title": "Machine learning models for microbiome signatures",
+          "authors": ["Tan, A"],
+          "year": 2023,
+          "type": "preprint",
+          "journalTitle": "bioRxiv",
+          "volume": "",
+          "pages": "",
+          "issn": "",
+          "pmid": "",
+          "pmcid": ""
+        }
+      ]
+    }
+  },
+  "references": {
+    "records": [
+      {
+        "id": "X1",
+        "doi": "10.1136/gut.2021.001",
+        "title": "Gut microbiome composition predicts clinical immunotherapy response in advanced melanoma patients",
+        "authors": ["Routy B"],
+        "year": 2021
+      },
+      {
+        "id": "X2",
+        "title": "Pediatric microbiome development",
+        "authors": ["Yao, Q"],
+        "year": 2020
+      },
+      {
+        "id": "X3",
+        "usable": false,
+        "exclude_reason": "非研究性文献",
+        "title": "Editorial commentary",
+        "authors": ["Ed"],
+        "year": 2021
+      }
+    ]
+  }
+}

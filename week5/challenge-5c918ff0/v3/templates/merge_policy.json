@@ -1,0 +1,46 @@
+{
+  "version": "3.0.0",
+  "description": "多数据库联合检索合并策略表（mergekit 默认策略，可复制后按需覆盖）：字段优先级、冲突判定、去重阈值、仲裁升级规则、查询适配标记。用法：mergekit.py run --policy 本文件.json ...",
+  "db_priority": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "semantic_scholar", "scopus", "wos", "arxiv", "biorxiv", "medrxiv", "*"],
+  "field_priority": {
+    "title": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "*"],
+    "authors": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "*"],
+    "year": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "*"],
+    "venue": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "*"],
+    "doi": ["crossref", "pubmed", "europepmc", "publisher", "openalex", "*"],
+    "pmid": ["pubmed", "europepmc", "crossref", "*"],
+    "pmcid": ["europepmc", "pubmed", "crossref", "*"],
+    "arxiv_id": ["arxiv", "crossref", "openalex", "*"],
+    "abstract": ["publisher", "pubmed", "europepmc", "crossref", "openalex", "*"],
+    "type": ["crossref", "pubmed", "europepmc", "publisher", "*"],
+    "volume": ["crossref", "pubmed", "europepmc", "publisher", "*"],
+    "issue": ["crossref", "pubmed", "europepmc", "publisher", "*"],
+    "pages": ["crossref", "pubmed", "europepmc", "publisher", "*"],
+    "publisher": ["crossref", "publisher", "openalex", "*"],
+    "language": ["pubmed", "europepmc", "crossref", "publisher", "*"],
+    "issn": ["crossref", "publisher", "openalex", "*"],
+    "url": ["publisher", "crossref", "europepmc", "openalex", "*"],
+    "keywords": ["pubmed", "europepmc", "crossref", "openalex", "*"]
+  },
+  "dedup": {
+    "author_year_title_jaccard": 0.90,
+    "title_fuzzy_high_jaccard": 0.97,
+    "title_fuzzy_length_ratio": 0.80,
+    "title_exact_min_chars": 12,
+    "year_tolerance": 1,
+    "require_author_match_for_fuzzy": true
+  },
+  "conflict": {
+    "major_fields": ["title", "authors", "year", "doi", "type"],
+    "minor_fields": ["venue", "volume", "issue", "pages", "publisher", "language", "issn", "url", "keywords"],
+    "abstract_conflict": "length_only",
+    "escalate_major_to_arbitration": true
+  },
+  "arbitration": {
+    "escalate": ["DOI_CONFLICT", "AUTHOR_CONFLICT", "YEAR_CONFLICT", "MAJOR_FIELD_CONFLICT", "RETRACTION_CONFLICT", "MISSING_CRITICAL_FIELD", "AMBIGUOUS_TITLE_MATCH"]
+  },
+  "query": {
+    "adaptation_markers": ["[mesh]", "[tiab]", "[au]", "title-abs-key", "ts=", "au=", "ti=", "mesh:", "filter=", "in:title", "in:abstract", "and ", " or ", "field:", "query.bibliographic", "&page=", "&per-page=", "&filter=", "titles.abs", "abstract:", "title:"]
+  },
+  "date_range": null
+}

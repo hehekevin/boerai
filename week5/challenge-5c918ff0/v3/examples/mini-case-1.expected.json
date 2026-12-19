@@ -1,0 +1,27 @@
+{
+  "note": "合成示例 1 的预期要点（示意）。selftest 会读取 expect 键逐项比对；数值均为 mergekit 在本合成输入上的可复算结果，不是正式评测分数，也不代表任何真实数据库覆盖率。",
+  "case": "mini-case-1.json",
+  "expect": {
+    "status": "partial",
+    "overall": "incomplete",
+    "input_records": 8,
+    "merged_records": 6,
+    "dedup_rules": {
+      "DOI_EXACT": 1,
+      "TITLE_EXACT": 1,
+      "AUTHOR_YEAR_TITLE_FUZZY": 0,
+      "TITLE_FUZZY_HIGH": 0
+    },
+    "gap_types_include": ["retracted", "duplicate_doi_conflict", "db_timeout"],
+    "arbitration_types_include": ["MAJOR_FIELD_CONFLICT", "DOI_CONFLICT"],
+    "queries": {"adapted": 1, "copied": 1},
+    "reference_coverage": {"usable_refs": 2, "matched": 1, "coverage": 0.5},
+    "incremental": {"new_n": 1, "removed_n": 1, "matched_n": 1},
+    "min_conflicts_major": 1,
+    "min_encoding_repairs": 3,
+    "record_checks": [
+      {"title_contains": "Perovskite solar cell", "field": "volume", "state": "not_applicable"},
+      {"title_contains": "Retracted: Photocatalytic", "retracted": true}
+    ]
+  }
+}

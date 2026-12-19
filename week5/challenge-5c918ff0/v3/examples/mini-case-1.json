@@ -1,0 +1,177 @@
+{
+  "case_id": "mini-1-photocatalysis",
+  "note": "合成示例（示意），非正式评测案例；仅用于演示 mergekit 的多库合并、三态字段、冲突仲裁、编码修复、参考集覆盖率与增量 diff。",
+  "synthetic": true,
+  "base_query": "photocatalytic CO2 reduction methane selectivity",
+  "research_question": "Which catalysts improve methane selectivity in photocatalytic CO2 reduction?",
+  "databases_required": ["crossref", "openalex", "semantic_scholar"],
+  "date_range": {"year_min": 2015, "year_max": 2024},
+  "output_contract": {
+    "merged_records": "合并后记录集",
+    "dedup_log": "去重日志",
+    "provenance": "字段级来源",
+    "conflicts_and_arbitration": "冲突与仲裁队列",
+    "coverage": "覆盖率与贡献矩阵",
+    "database_health_and_gaps": "数据库健康与缺口",
+    "query_plan": "查询适配",
+    "uncertainty": "不确定性",
+    "report": "报告"
+  },
+  "databases": {
+    "crossref": {
+      "status": "ok",
+      "queries": [
+        {"query_id": "cr-q1", "query": "photocatalytic CO2 reduction methane selectivity"}
+      ],
+      "records": [
+        {
+          "doi": "10.5555/pc.2020.001",
+          "title": "Photocatalytic CO2 reduction to methane over Cu catalysts",
+          "authors": [{"family": "Zhao", "given": "Lei"}],
+          "year": 2020,
+          "container-title": "Nature Catalysis",
+          "volume": "4",
+          "issue": "2",
+          "pages": "101-110",
+          "type": "journal-article",
+          "abstract": "Cu catalysts convert CO2 to methane under visible light."
+        },
+        {
+          "doi": "10.5555/pc.2021.002",
+          "title": "Photocatalytic CO2 reduction methane selectivity review",
+          "authors": ["Chen, Y"],
+          "year": 2021,
+          "container-title": "ACS Catalysis",
+          "volume": "9",
+          "pages": "55-70",
+          "type": "journal-article"
+        },
+        {
+          "title": "Retracted: Photocatalytic CO2 reduction over Ni catalysts",
+          "authors": ["Wang, H"],
+          "year": 2018,
+          "container-title": "Applied Catalysis B",
+          "type": "journal-article",
+          "retracted": true
+        }
+      ]
+    },
+    "openalex": {
+      "status": "ok",
+      "queries": [
+        {"query_id": "oa-q1", "query": "titles.abs:photocatalytic CO2 reduction methane selectivity"}
+      ],
+      "records": [
+        {
+          "id": "oa-1",
+          "doi": "https://doi.org/10.5555/pc.2020.001",
+          "title": "Photocatalytic CO2 reduction to methane over Cu catalysts",
+          "authors": ["Zhao, Lei", "Sun, Q"],
+          "year": 2020,
+          "venue": "Nature Catalysis",
+          "volume": "4",
+          "issue": "2",
+          "pages": "101-110",
+          "abstract": "A longer abstract describing Cu catalyst selectivity and stability."
+        },
+        {
+          "id": "oa-2",
+          "title": "Photocatalytic CO2 reduction methane selectivity review",
+          "authors": ["Chen Y"],
+          "year": 2021,
+          "volume": "9",
+          "pages": "55-70"
+        },
+        {
+          "id": "oa-3",
+          "doi": "10.5555/pc.2021.999",
+          "title": "Photocatalytic CO2 reduction methane selectivity review",
+          "authors": ["Chen, Y"],
+          "year": 2021
+        },
+        {
+          "id": "oa-4",
+          "doi": "10.5555/pc.2023.004",
+          "title": "Perovskite solar cell stability under humidity",
+          "authors": ["Kim, S"],
+          "year": 2023,
+          "type": "preprint",
+          "volume": "",
+          "pages": "",
+          "issn": "",
+          "pmid": "",
+          "pmcid": ""
+        },
+        {
+          "id": "oa-5",
+          "doi": "10.5555/pc.2022.005",
+          "title": "Cu catalysts for CO2 reduction â€” a &amp; review",
+          "authors": ["Liu, M"],
+          "year": 2022,
+          "abstract": "<p>Photocatalytic summary.</p>"
+        }
+      ]
+    },
+    "semantic_scholar": {
+      "status": "timeout",
+      "error": "Read timed out after 30s"
+    }
+  },
+  "incremental": {
+    "previous": [
+      {
+        "id": "inc-old1",
+        "title": "Photocatalytic CO2 reduction methane selectivity review",
+        "authors": ["Chen, Y"],
+        "year": 2021,
+        "doi": "10.5555/pc.2021.002"
+      },
+      {
+        "id": "inc-old2",
+        "title": "Olefin epoxidation over zeolites",
+        "authors": ["Old, A"],
+        "year": 2017
+      }
+    ],
+    "current": [
+      {
+        "id": "inc-old1",
+        "title": "Photocatalytic CO2 reduction methane selectivity review",
+        "authors": ["Chen, Y"],
+        "year": 2021,
+        "doi": "10.5555/pc.2021.002"
+      },
+      {
+        "id": "inc-new1",
+        "title": "Copper single-atom catalysts for CO2 photoreduction",
+        "authors": ["New, B"],
+        "year": 2024
+      }
+    ]
+  },
+  "references": {
+    "records": [
+      {
+        "id": "REF1",
+        "doi": "10.5555/pc.2020.001",
+        "title": "Photocatalytic CO2 reduction to methane over Cu catalysts",
+        "authors": ["Zhao, L"],
+        "year": 2020
+      },
+      {
+        "id": "REF2",
+        "title": "Early CO2 photoreduction screening",
+        "authors": ["Qian, X"],
+        "year": 2012
+      },
+      {
+        "id": "REF3",
+        "usable": false,
+        "exclude_reason": "撤稿",
+        "title": "Retracted reference",
+        "authors": ["X"],
+        "year": 2020
+      }
+    ]
+  }
+}

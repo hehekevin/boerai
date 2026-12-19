@@ -1,0 +1,25 @@
+{
+  "note": "合成示例 2 的预期要点（示意）。selftest 会读取 expect 键逐项比对；数值均为 mergekit 在本合成输入上的可复算结果，不是正式评测分数，也不代表任何真实数据库覆盖率。",
+  "case": "mini-case-2.json",
+  "expect": {
+    "status": "partial",
+    "overall": "incomplete",
+    "input_records": 8,
+    "merged_records": 5,
+    "dedup_rules": {
+      "DOI_EXACT": 2,
+      "TITLE_EXACT": 0,
+      "AUTHOR_YEAR_TITLE_FUZZY": 1,
+      "TITLE_FUZZY_HIGH": 0
+    },
+    "gap_types_include": ["missing_critical_field", "retracted"],
+    "arbitration_types_include": ["MISSING_CRITICAL_FIELD"],
+    "queries": {"adapted": 1, "copied": 1},
+    "reference_coverage": {"usable_refs": 2, "matched": 1, "coverage": 0.5},
+    "record_checks": [
+      {"title_contains": "Machine learning models", "field": "pages", "state": "not_applicable"},
+      {"title_contains": "Probiotic supplementation", "field": "year", "state": "unknown"},
+      {"title_contains": "Retracted: Microbiome", "retracted": true}
+    ]
+  }
+}
