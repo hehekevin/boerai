@@ -1,0 +1,94 @@
+{
+  "case_id": "demo-mini-materials-001",
+  "research_question": "visible-light photocatalytic hydrogen evolution performance of g-C3N4 based photocatalysts",
+  "inclusion_criteria": [
+    "population: g-C3N4 based photocatalysts",
+    "intervention: visible-light photocatalytic hydrogen evolution",
+    "design: original research (exclude review)"
+  ],
+  "date_range": {"from": 2019, "to": 2025},
+  "top_k": 3,
+  "keywords": ["g-C3N4 photocatalytic hydrogen evolution visible light", "carbon nitride photocatalyst hydrogen production"],
+  "output_contract": {
+    "case_id": "case id",
+    "ranking": "ranked list",
+    "decisions": "all decisions",
+    "review_queue": "human review queue",
+    "conflicts": "conflict log",
+    "status": "run status",
+    "uncertainty": "limits",
+    "summary": "counts"
+  },
+  "candidates": [
+    {
+      "id": "m1",
+      "title": "Visible-light-driven photocatalytic hydrogen evolution over g-C3N4 nanosheets with Pt cocatalyst",
+      "abstract": "We report experimental visible-light photocatalytic hydrogen evolution over g-C3N4 nanosheets loaded with Pt cocatalyst. The photocatalyst showed improved hydrogen production rate and stability under visible light irradiation.",
+      "year": 2023,
+      "venue": "Applied Catalysis B: Environmental",
+      "doi": "10.1016/j.apcatb.2023.00001",
+      "authors": "Li X, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "m1_pre",
+      "title": "Visible-light-driven photocatalytic hydrogen evolution over g-C3N4 nanosheets with Pt cocatalyst",
+      "abstract": "Preprint version: visible-light photocatalytic hydrogen evolution over g-C3N4 nanosheets with Pt cocatalyst for hydrogen production.",
+      "year": 2022,
+      "venue": "ChemRxiv",
+      "doi": "10.26434/chemrxiv-2022-0001",
+      "authors": "Li X, et al.",
+      "type": "preprint"
+    },
+    {
+      "id": "m2",
+      "title": "Graphitic carbon nitride based photocatalysts for visible-light hydrogen evolution: a review",
+      "abstract": "This review summarizes g-C3N4 based photocatalysts for visible-light photocatalytic hydrogen evolution and hydrogen production performance. We discuss cocatalyst loading and heterojunction design.",
+      "year": 2022,
+      "venue": "Catalysis Reviews",
+      "doi": "10.1080/01614940.2022.00002",
+      "authors": "Wang H, et al.",
+      "type": "review"
+    },
+    {
+      "id": "m3",
+      "title": "Porous g-C3N4 photocatalyst for visible-light hydrogen production: experimental study of photocatalytic hydrogen evolution",
+      "abstract": "An experimental study of porous g-C3N4 photocatalyst for visible-light photocatalytic hydrogen production. Hydrogen evolution rates under visible light were compared with bulk g-C3N4 photocatalysts.",
+      "year": 2021,
+      "venue": "International Journal of Hydrogen Energy",
+      "doi": "10.1016/j.ijhydene.2021.00003",
+      "authors": "Chen Y, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "m4",
+      "title": "Deep residual networks for image classification",
+      "abstract": "We propose a deep residual network for general image classification on ImageNet. The architecture enables very deep networks for computer vision tasks.",
+      "year": 2021,
+      "venue": "CVPR",
+      "doi": "10.1000/cvpr.2021.00004",
+      "authors": "He K, et al.",
+      "type": "conference-paper"
+    },
+    {
+      "id": "m5",
+      "title": "Visible-light photocatalytic hydrogen evolution over g-C3N4 photocatalysts",
+      "abstract": "Visible-light photocatalytic hydrogen evolution over g-C3N4 based photocatalysts was measured; carbon nitride nanosheets showed improved hydrogen production under visible light.",
+      "year": 2016,
+      "venue": "Journal of Materials Chemistry A",
+      "doi": "10.1039/c6ta00005e",
+      "authors": "Old S, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "m6",
+      "title": "Visible-light photocatalytic hydrogen evolution on g-C3N4 based photocatalysts with cocatalyst",
+      "abstract": "",
+      "year": 2024,
+      "venue": "ACS Catalysis",
+      "doi": "10.1021/acscatal.2024.00006",
+      "authors": "Park J, et al.",
+      "type": "journal-article"
+    }
+  ]
+}

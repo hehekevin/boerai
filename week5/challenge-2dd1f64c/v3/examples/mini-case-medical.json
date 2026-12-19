@@ -1,0 +1,87 @@
+{
+  "case_id": "demo-mini-medical-001",
+  "research_question": "早期目标导向液体复苏能否降低脓毒性休克患者死亡率",
+  "inclusion_criteria": [
+    "population: adults with septic shock",
+    "intervention: early goal-directed fluid resuscitation",
+    "design: randomized controlled trial"
+  ],
+  "exclusion_criteria": [
+    "exclude animal-only studies"
+  ],
+  "date_range": {"from": 2015, "to": 2025},
+  "top_k": 3,
+  "keywords": ["septic shock fluid resuscitation mortality", "early goal-directed therapy sepsis"],
+  "output_contract": {
+    "case_id": "case id",
+    "ranking": "ranked list",
+    "decisions": "all decisions",
+    "review_queue": "human review queue",
+    "conflicts": "conflict log",
+    "status": "run status",
+    "uncertainty": "limits",
+    "summary": "counts"
+  },
+  "candidates": [
+    {
+      "id": "s1",
+      "title": "Early goal-directed fluid resuscitation in adults with septic shock: a randomized controlled trial",
+      "abstract": "In this randomized controlled trial, early goal-directed fluid resuscitation was compared with usual care in adults with septic shock. Mortality at 28 days was reduced and shock reversal improved in the intervention group.",
+      "year": 2022,
+      "venue": "Intensive Care Medicine",
+      "doi": "10.1007/s00134-022-00001-x",
+      "authors": "Zhang W, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "s1_pre",
+      "title": "Early goal-directed fluid resuscitation in adults with septic shock: a randomized controlled trial",
+      "abstract": "Preprint: randomized controlled trial of early goal-directed fluid resuscitation in adults with septic shock and mortality outcomes.",
+      "year": 2021,
+      "venue": "medRxiv",
+      "doi": "10.1101/2021.05.01.21250001",
+      "authors": "Zhang W, et al.",
+      "type": "preprint"
+    },
+    {
+      "id": "s2",
+      "title": "Fluid resuscitation strategies in septic shock: a prospective cohort study of mortality",
+      "abstract": "We conducted a prospective cohort study of fluid resuscitation strategies in adults with septic shock and report mortality and shock reversal. Early goal-directed fluid resuscitation was associated with lower mortality.",
+      "year": 2019,
+      "venue": "Critical Care",
+      "doi": "10.1186/s13054-019-00002-2",
+      "authors": "Klein R, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "s3",
+      "title": "Pathophysiology of sepsis and shock: a review of organ dysfunction and mortality",
+      "abstract": "This review summarizes the pathophysiology of sepsis and septic shock, fluid resuscitation practice, and mortality mechanisms in adults. It does not report a randomized controlled trial.",
+      "year": 2020,
+      "venue": "Annals of Intensive Care",
+      "doi": "10.1186/s13613-020-00003-3",
+      "authors": "Novak P, et al.",
+      "type": "review"
+    },
+    {
+      "id": "s4",
+      "title": "Antibiotic resistance in gram-negative bacteria: a genomic survey",
+      "abstract": "We survey antibiotic resistance genes in gram-negative bacteria isolated from soil and hospital wastewater. No clinical sepsis trial is reported.",
+      "year": 2021,
+      "venue": "Microbial Genomics",
+      "doi": "10.1099/mgen.0.000004",
+      "authors": "Ito H, et al.",
+      "type": "journal-article"
+    },
+    {
+      "id": "s5",
+      "title": "Early goal-directed fluid resuscitation in septic shock: a randomized controlled trial",
+      "abstract": "",
+      "year": 2023,
+      "venue": "Journal of Critical Care",
+      "doi": "10.1016/j.jcrc.2023.00005",
+      "authors": "Diaz M, et al.",
+      "type": "journal-article"
+    }
+  ]
+}

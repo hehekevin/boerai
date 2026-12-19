@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "description": "可配置量表（rubric）参数；用法: screenrank.py run --config templates/rubric.config.json ...。不传 --config 时使用引擎内置默认值（与本文件一致）。weights 必须含 5 个正分量且和为 1；非法配置会被拒绝并写入 warnings。",
+  "weights": {
+    "relevance": 0.55,
+    "design_fit": 0.15,
+    "time_fit": 0.10,
+    "completeness": 0.10,
+    "source_quality": 0.10
+  },
+  "thresholds": {
+    "direct": 0.50,
+    "indirect": 0.22,
+    "boundary": 0.03,
+    "core_score": 0.62
+  },
+  "default_k": 10,
+  "pico_weights": {
+    "population": 1.0,
+    "intervention": 1.0,
+    "design": 0.9,
+    "outcome": 0.6,
+    "general": 0.7
+  },
+  "idf": {
+    "enabled": true,
+    "floor": 0.5,
+    "ceil": 1.5
+  },
+  "query_inputs": {
+    "enabled": true,
+    "max_concepts": 24
+  },
+  "adjudication": {
+    "max_ratio": 0.2,
+    "min_quote_chars": 8,
+    "allowed_labels": ["core_evidence", "method_reference", "background", "exclude"]
+  },
+  "perturbation": {
+    "rounds": 20,
+    "drop_fraction": 0.1,
+    "seed": 20261202
+  },
+  "tie_rule": "score desc -> relevance_score desc -> year desc (missing last) -> group_id asc"
+}
