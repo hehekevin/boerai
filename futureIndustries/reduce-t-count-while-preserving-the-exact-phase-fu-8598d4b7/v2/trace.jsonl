@@ -1,0 +1,6 @@
+{"role": "user", "content": "继续优化 F05：v1 官方 40.25（c05 仅 29.1，其余五例满分）。目标攻克 c05 使总分达 50。c05 结构 n=18 B=218 K=116，唯一可行原语对 gf4(B68)+gf6(B150)，Bsum=218 恰等于 B，要求两片段奇数集在组合后无重叠且并集等于实例奇数集。"}
+{"role": "assistant", "content": "此前枚举所有 gf4/gf6 位移组合的对称差均不匹配 c05 奇数集，说明片段变换不是简单位移而是片段内一般可逆 GF(2) 变换（题面明确允许）。改用子集嵌入法：先把满秩 gf6 的大 XOR 分量（138 点）嵌入实例大分量（203 点），得到全局映射 G；余集 rem（68 点）的 XOR 分量结构恰为 [64,4×1]，与 gf4 大分量同构。再求 gf4 大分量（64 点）到 rem 大分量（64 点）的 GF(2) 映射 T。"}
+{"role": "tool", "content": "solve_subset.find_map_subset(big6,bigS) seed0 成功（2.6s），rem 分量 [64,1,1,1,1] 匹配 gf4。find_map_subset(big4,bigR) 成功，img4==rem。cand=gf6_decomp 经 G + gf4_decomp 经 T，clifford_fix 后 coeffs 精确等价，R=116=K。c05 满分 50。"}
+{"role": "assistant", "content": "把子集求解器 find_map_subset 与新策略 solve_pair_fragment 内联进单文件 submission.py（stdlib only，无外部依赖）。solve_pair_fragment 优先锚定大分量更接近实例大分量的片段（满秩锚），跳过小锚避免超时。solve_case 调度顺序：single→separate→fragment→coset→shifted→fallback。"}
+{"role": "tool", "content": "dev 集全 6 例测试：c00-c05 全部 R=K、coeffs mod8 精确等价，各 50 分，TOTAL 300/300，运行 25s（远低于 180s 限制）。c05 从 R=187(29.1) 提升到 R=116(50)。"}
+{"role": "assistant", "content": "提交 v2。预期官方 50 分（v1 40.25→50，+9.75）。核心突破：识别片段内一般 GL 变换而非位移，用 XOR 分量结构匹配 + 子集嵌入两步求解。归档至 futureIndustries/reduce-t-count-while-preserving-the-exact-phase-fu-8598d4b7/v2。"}
