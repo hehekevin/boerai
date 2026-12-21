@@ -1,0 +1,9 @@
+{"role": "user", "content": "F09 燃烧等离子体增益控制：提交 controller.onnx（observation[1,25]+state[1,64] -> command[1,6]+next_state[1,64]），最大化 S=Q/(Q+5)/(1+sum(v))，取 100/200 网格较低分，七项物理约束，每天 1 次正式提交。"}
+{"role": "assistant", "content": "通读 task.md、eval.py、plant.py、interface.py、case.json 与 export_controller.py 示例。确定手工 ONNX 构图路线（opset18，无 torch 依赖）：规则反馈控制 + 记忆槽存事件标志/时间/qmin 滤波/辐射基线(MW)/fgw 滤波。"}
+{"role": "tool", "content": "在 Bohrium 节点建 venv：TORAX 1.4.3 + Gym-TORAX 1.1.1 + jax 0.11.2 + onnx 1.20.1 + onnxruntime 1.24.4 + fusion-surrogates 0.4.6。跑通官方 eval.py，nominal 基线 S=0.0319（场景2 塌缩，domain 违反）。"}
+{"role": "assistant", "content": "v1 控制器：Ip 恒 10.5MA、NBI 33MW、EC 按 qmin 反馈、供气斜坡。修复 ONNX 连环错误：Clip 用输入传界（opset>=11）、Concat 同秩 [1,1] 常量、initializer 名称去重、shape_inference 静态形状。"}
+{"role": "tool", "content": "v1 四场景评估：场景2 在 t~75/95 塌缩（domain 7.55/4.72），根因是 t>70 后 NBI 降功率遇钨辐射事件。另修复记忆越界：state[3] 存辐射基线用了 W 量纲(400000>100)，改存 MW；首步基线为 0 导致除零，用 Where(t<0.5) 保护。"}
+{"role": "assistant", "content": "v2 事件响应供气 +0.65e22 过猛引入 greenwald 违反 1.17-1.25；v3 降为 +0.25e22 加 fgw 硬保护仍有场景塌缩。v4 定稿：NBI 全程保 33MW（仅 t>85 无事件且 fgw<0.72 且 qmin>1.10 才降 26），事件供气 +0.15e22 且 fgw>0.78 硬砍到 0.2e22，钨事件检测 ratio>1.35 锁定 30s。"}
+{"role": "tool", "content": "本地 121 步回放全通过：next_state 全部在 [-100,100]，命令有限。validate_model OK：91 节点、6260 字节（远低于 512 节点/4MiB 限制）。"}
+{"role": "tool", "content": "节点四场景 coarse 评估 v4：S=0.3051/0.2964/0.3086/0.3626，Q=2.195/2.106/2.232/2.845，violations 全空。reward.json: reward=0.3192104497596446, valid=true, feasible=true, evaluator_error=false。"}
+{"role": "assistant", "content": "v4 相对 nominal 基线 0.0319 提升 10 倍，四场景全部 feasible。提交 controller_v4.onnx 作为 v1 版本，归档至 boerai/futureIndustries/challenge-e695018b/v1。后续优化方向：提高 Q（当前 2.2-2.8 限制 S 上限约 0.36），需在 200 网格复核不掉分。"}
