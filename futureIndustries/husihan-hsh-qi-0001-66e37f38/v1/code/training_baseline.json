@@ -1,0 +1,1068 @@
+{
+  "sigma10_mhz": 6.8,
+  "point_estimate_sigma10_grid_mhz": 6.8,
+  "sigma10_grid_uncertainty_mhz": [
+    6.8,
+    6.9
+  ],
+  "right_censored_at_scan_limit": false,
+  "sampled_yield_recovers_after_first_failure": false,
+  "metric_definition": "largest consecutive grid prefix with simultaneous one-sided95 lower yield >=0.1",
+  "grid_step_mhz": 0.1,
+  "statistical_bounds": "Clopper-Pearson; Bonferroni over grid, each side separately simultaneous95",
+  "samples_per_point": 4096,
+  "grid": [
+    {
+      "sigma_mhz": 0.0,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.1,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.2,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.3,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.4,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.5,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.6,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.7,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.8,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 0.9,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.0,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.1,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.2,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.3,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.4,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.5,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.6,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.7,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.8,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 1.9,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.0,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.1,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.2,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.3,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.4,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.5,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.6,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.7,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.8,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 2.9,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.0,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.1,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.2,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.3,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.4,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.5,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.6,
+      "successes": 4096,
+      "yield_estimate": 1.0,
+      "simultaneous_lower95": 0.9980538154928289,
+      "simultaneous_upper95": 1.0
+    },
+    {
+      "sigma_mhz": 3.7,
+      "successes": 4095,
+      "yield_estimate": 0.999755859375,
+      "simultaneous_lower95": 0.9974603912685397,
+      "simultaneous_upper95": 0.9999999163758804
+    },
+    {
+      "sigma_mhz": 3.8,
+      "successes": 4095,
+      "yield_estimate": 0.999755859375,
+      "simultaneous_lower95": 0.9974603912685397,
+      "simultaneous_upper95": 0.9999999163758804
+    },
+    {
+      "sigma_mhz": 3.9,
+      "successes": 4095,
+      "yield_estimate": 0.999755859375,
+      "simultaneous_lower95": 0.9974603912685397,
+      "simultaneous_upper95": 0.9999999163758804
+    },
+    {
+      "sigma_mhz": 4.0,
+      "successes": 4094,
+      "yield_estimate": 0.99951171875,
+      "simultaneous_lower95": 0.9969529951496438,
+      "simultaneous_upper95": 0.9999935533638742
+    },
+    {
+      "sigma_mhz": 4.1,
+      "successes": 4092,
+      "yield_estimate": 0.9990234375,
+      "simultaneous_lower95": 0.9960499730271299,
+      "simultaneous_upper95": 0.9999216183543724
+    },
+    {
+      "sigma_mhz": 4.2,
+      "successes": 4090,
+      "yield_estimate": 0.99853515625,
+      "simultaneous_lower95": 0.9952255883685358,
+      "simultaneous_upper95": 0.9997802891781672
+    },
+    {
+      "sigma_mhz": 4.3,
+      "successes": 4084,
+      "yield_estimate": 0.9970703125,
+      "simultaneous_lower95": 0.9929750553247428,
+      "simultaneous_upper95": 0.9991281024096659
+    },
+    {
+      "sigma_mhz": 4.4,
+      "successes": 4074,
+      "yield_estimate": 0.99462890625,
+      "simultaneous_lower95": 0.9895624615706208,
+      "simultaneous_upper95": 0.9976864430448752
+    },
+    {
+      "sigma_mhz": 4.5,
+      "successes": 4066,
+      "yield_estimate": 0.99267578125,
+      "simultaneous_lower95": 0.9869818655147141,
+      "simultaneous_upper95": 0.9963773610916867
+    },
+    {
+      "sigma_mhz": 4.6,
+      "successes": 4051,
+      "yield_estimate": 0.989013671875,
+      "simultaneous_lower95": 0.9823372762893747,
+      "simultaneous_upper95": 0.9937226348136533
+    },
+    {
+      "sigma_mhz": 4.7,
+      "successes": 4023,
+      "yield_estimate": 0.982177734375,
+      "simultaneous_lower95": 0.9740426891342367,
+      "simultaneous_upper95": 0.9883830165148018
+    },
+    {
+      "sigma_mhz": 4.8,
+      "successes": 4002,
+      "yield_estimate": 0.97705078125,
+      "simultaneous_lower95": 0.968008500793707,
+      "simultaneous_upper95": 0.9841883647748405
+    },
+    {
+      "sigma_mhz": 4.9,
+      "successes": 3954,
+      "yield_estimate": 0.96533203125,
+      "simultaneous_lower95": 0.9545629691255474,
+      "simultaneous_upper95": 0.9742494779669059
+    },
+    {
+      "sigma_mhz": 5.0,
+      "successes": 3898,
+      "yield_estimate": 0.95166015625,
+      "simultaneous_lower95": 0.9392525048300575,
+      "simultaneous_upper95": 0.9622747596969504
+    },
+    {
+      "sigma_mhz": 5.1,
+      "successes": 3809,
+      "yield_estimate": 0.929931640625,
+      "simultaneous_lower95": 0.9154115298314481,
+      "simultaneous_upper95": 0.9427487120415483
+    },
+    {
+      "sigma_mhz": 5.2,
+      "successes": 3725,
+      "yield_estimate": 0.909423828125,
+      "simultaneous_lower95": 0.8932652526721647,
+      "simultaneous_upper95": 0.9239627073298831
+    },
+    {
+      "sigma_mhz": 5.3,
+      "successes": 3592,
+      "yield_estimate": 0.876953125,
+      "simultaneous_lower95": 0.858663373965783,
+      "simultaneous_upper95": 0.8937536274704951
+    },
+    {
+      "sigma_mhz": 5.4,
+      "successes": 3461,
+      "yield_estimate": 0.844970703125,
+      "simultaneous_lower95": 0.8249738372952191,
+      "simultaneous_upper95": 0.8636058508068133
+    },
+    {
+      "sigma_mhz": 5.5,
+      "successes": 3303,
+      "yield_estimate": 0.806396484375,
+      "simultaneous_lower95": 0.7847184450451433,
+      "simultaneous_upper95": 0.8268659382474425
+    },
+    {
+      "sigma_mhz": 5.6,
+      "successes": 3113,
+      "yield_estimate": 0.760009765625,
+      "simultaneous_lower95": 0.7367309470751212,
+      "simultaneous_upper95": 0.7822635751387294
+    },
+    {
+      "sigma_mhz": 5.7,
+      "successes": 2915,
+      "yield_estimate": 0.711669921875,
+      "simultaneous_lower95": 0.6871141933557597,
+      "simultaneous_upper95": 0.7353915550869001
+    },
+    {
+      "sigma_mhz": 5.8,
+      "successes": 2679,
+      "yield_estimate": 0.654052734375,
+      "simultaneous_lower95": 0.628408642935838,
+      "simultaneous_upper95": 0.679089973847587
+    },
+    {
+      "sigma_mhz": 5.9,
+      "successes": 2471,
+      "yield_estimate": 0.603271484375,
+      "simultaneous_lower95": 0.5770100354283076,
+      "simultaneous_upper95": 0.6291261955765137
+    },
+    {
+      "sigma_mhz": 6.0,
+      "successes": 2232,
+      "yield_estimate": 0.544921875,
+      "simultaneous_lower95": 0.5183113217062232,
+      "simultaneous_upper95": 0.5713555221638934
+    },
+    {
+      "sigma_mhz": 6.1,
+      "successes": 1980,
+      "yield_estimate": 0.4833984375,
+      "simultaneous_lower95": 0.456816510126474,
+      "simultaneous_upper95": 0.5100457417838169
+    },
+    {
+      "sigma_mhz": 6.2,
+      "successes": 1731,
+      "yield_estimate": 0.422607421875,
+      "simultaneous_lower95": 0.3964498253099623,
+      "simultaneous_upper95": 0.44906981252328365
+    },
+    {
+      "sigma_mhz": 6.3,
+      "successes": 1478,
+      "yield_estimate": 0.36083984375,
+      "simultaneous_lower95": 0.33553126607782086,
+      "simultaneous_upper95": 0.38669657345253144
+    },
+    {
+      "sigma_mhz": 6.4,
+      "successes": 1281,
+      "yield_estimate": 0.312744140625,
+      "simultaneous_lower95": 0.28841148510260783,
+      "simultaneous_upper95": 0.3378145699034451
+    },
+    {
+      "sigma_mhz": 6.5,
+      "successes": 1045,
+      "yield_estimate": 0.255126953125,
+      "simultaneous_lower95": 0.23237417442373362,
+      "simultaneous_upper95": 0.2788449258590688
+    },
+    {
+      "sigma_mhz": 6.6,
+      "successes": 832,
+      "yield_estimate": 0.203125,
+      "simultaneous_lower95": 0.18225517801402372,
+      "simultaneous_upper95": 0.2251656852585047
+    },
+    {
+      "sigma_mhz": 6.7,
+      "successes": 641,
+      "yield_estimate": 0.156494140625,
+      "simultaneous_lower95": 0.13778243808988072,
+      "simultaneous_upper95": 0.1765617348946889
+    },
+    {
+      "sigma_mhz": 6.8,
+      "successes": 479,
+      "yield_estimate": 0.116943359375,
+      "simultaneous_lower95": 0.10053303347214743,
+      "simultaneous_upper95": 0.13486735987230158
+    },
+    {
+      "sigma_mhz": 6.9,
+      "successes": 365,
+      "yield_estimate": 0.089111328125,
+      "simultaneous_lower95": 0.0746866319675163,
+      "simultaneous_upper95": 0.10516164159765037
+    },
+    {
+      "sigma_mhz": 7.0,
+      "successes": 265,
+      "yield_estimate": 0.064697265625,
+      "simultaneous_lower95": 0.05238182692965194,
+      "simultaneous_upper95": 0.07873777772635145
+    },
+    {
+      "sigma_mhz": 7.1,
+      "successes": 184,
+      "yield_estimate": 0.044921875,
+      "simultaneous_lower95": 0.03470324296546173,
+      "simultaneous_upper95": 0.056947995063949194
+    },
+    {
+      "sigma_mhz": 7.2,
+      "successes": 125,
+      "yield_estimate": 0.030517578125,
+      "simultaneous_lower95": 0.02218690357616957,
+      "simultaneous_upper95": 0.04071822490313829
+    },
+    {
+      "sigma_mhz": 7.3,
+      "successes": 89,
+      "yield_estimate": 0.021728515625,
+      "simultaneous_lower95": 0.014802076675251899,
+      "simultaneous_upper95": 0.030565471137707637
+    },
+    {
+      "sigma_mhz": 7.4,
+      "successes": 60,
+      "yield_estimate": 0.0146484375,
+      "simultaneous_lower95": 0.009092378424191722,
+      "simultaneous_upper95": 0.022150886738266422
+    },
+    {
+      "sigma_mhz": 7.5,
+      "successes": 35,
+      "yield_estimate": 0.008544921875,
+      "simultaneous_lower95": 0.004484028074749122,
+      "simultaneous_upper95": 0.014589202744188448
+    },
+    {
+      "sigma_mhz": 7.6,
+      "successes": 23,
+      "yield_estimate": 0.005615234375,
+      "simultaneous_lower95": 0.0024714567713876364,
+      "simultaneous_upper95": 0.010765643557156881
+    },
+    {
+      "sigma_mhz": 7.7,
+      "successes": 15,
+      "yield_estimate": 0.003662109375,
+      "simultaneous_lower95": 0.0012720244726135402,
+      "simultaneous_upper95": 0.008079637276604528
+    },
+    {
+      "sigma_mhz": 7.8,
+      "successes": 11,
+      "yield_estimate": 0.002685546875,
+      "simultaneous_lower95": 0.0007471743437970466,
+      "simultaneous_upper95": 0.006665146002004373
+    },
+    {
+      "sigma_mhz": 7.9,
+      "successes": 5,
+      "yield_estimate": 0.001220703125,
+      "simultaneous_lower95": 0.00014202681540394132,
+      "simultaneous_upper95": 0.004369330732784234
+    },
+    {
+      "sigma_mhz": 8.0,
+      "successes": 3,
+      "yield_estimate": 0.000732421875,
+      "simultaneous_lower95": 3.207824447374187e-05,
+      "simultaneous_upper95": 0.0035118802721641417
+    },
+    {
+      "sigma_mhz": 8.1,
+      "successes": 2,
+      "yield_estimate": 0.00048828125,
+      "simultaneous_lower95": 6.4466361258357444e-06,
+      "simultaneous_upper95": 0.003047004850356188
+    },
+    {
+      "sigma_mhz": 8.2,
+      "successes": 3,
+      "yield_estimate": 0.000732421875,
+      "simultaneous_lower95": 3.207824447374187e-05,
+      "simultaneous_upper95": 0.0035118802721641417
+    },
+    {
+      "sigma_mhz": 8.3,
+      "successes": 1,
+      "yield_estimate": 0.000244140625,
+      "simultaneous_lower95": 8.362411960230152e-08,
+      "simultaneous_upper95": 0.002539608731460284
+    },
+    {
+      "sigma_mhz": 8.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 8.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 8.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 8.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 8.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 8.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 9.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 10.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 11.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 12.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.6,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.7,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.8,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 13.9,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.0,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.1,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.2,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.3,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.4,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    },
+    {
+      "sigma_mhz": 14.5,
+      "successes": 0,
+      "yield_estimate": 0.0,
+      "simultaneous_lower95": 0.0,
+      "simultaneous_upper95": 0.0019461845071710748
+    }
+  ],
+  "schema_version": 3,
+  "experiment_id": "0ff9ab81061b98e3b17fbba8ff44ffb8e4516396e463bff36a45a9f9fd0bafac",
+  "scoring_version": "sigma10",
+  "seed": 202610130401,
+  "generator": "PCG64",
+  "mapping": "sample-first, node=32*y+x",
+  "numpy_version": "2.5.5",
+  "scipy_version": "1.18.1",
+  "nominal": {
+    "minimum_margin_mhz": 19.09188309203678,
+    "sum_margin_mhz": 176571.66184456844,
+    "span_mhz": 1046.0,
+    "max_violation_mhz": 0.0,
+    "periodic_windows": 792,
+    "detuning_range_mhz": [
+      -988.0,
+      -592.0
+    ],
+    "near_active_at_19p897_mhz": 19,
+    "margin_quantiles_mhz": [
+      19.09188309203678,
+      19.79898987322333,
+      67.76921621700127,
+      224.15284963613556,
+      376.8804401450014,
+      522.5519112968586
+    ]
+  },
+  "scientific_scope": "Published collision-table model; not measured fabrication yield",
+  "scope": "Public training/calibration only; private final samples are independent"
+}
