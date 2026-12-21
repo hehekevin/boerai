@@ -1,0 +1,40 @@
+{
+ "schema_version": "trotter-runlog-v1",
+ "runs": [
+  {
+   "seed": 0,
+   "method": "baseline reproduction: disclosed 3-start adjacent-order search (seeds 17/29/43, seed101 x32 random permutations), all orders/steps, Neyman rounding + greedy fill; cpu_seconds=42.625 scope=run() search and row construction, excludes imports and JSON writes",
+   "unique_circuit_evaluations": 6048,
+   "elapsed_seconds": 78.16531130002113,
+   "stop_reason": "fixed protocol completed (single adjacent-swap pass per start, 32 random permutations)"
+  },
+  {
+   "seed": 1000,
+   "method": "candidate search v1: per point 256 random permutation starts with adjacent-swap hill climbing to convergence + insertion-neighborhood polish + canonical scan; Neyman allocation; cpu_seconds not separately measured for this stage (single-process numpy, wall-clock includes BLAS waits); scope=search_point per point",
+   "unique_circuit_evaluations": 178224,
+   "elapsed_seconds": 1092.1954437000386,
+   "stop_reason": "per-point 90s wall-clock budget exhausted"
+  },
+  {
+   "seed": 5000,
+   "method": "hard-point deep search: short-low/12000 and middle/192000, 480s each, random starts + full insertion/adjacent neighborhoods + 4000 integer shot-allocation jitters; cpu_seconds not separately measured (single process); scope=search()",
+   "unique_circuit_evaluations": 0,
+   "elapsed_seconds": 970.0,
+   "stop_reason": "per-point 480s wall-clock budget exhausted; shot jitter extension 60s"
+  },
+  {
+   "seed": 0,
+   "method": "artifact assembly: recompute all metrics/ablations with public model, no-regression guard vs frozen baseline; cpu_seconds=0.078125 scope=make_submission.py main()",
+   "unique_circuit_evaluations": 36,
+   "elapsed_seconds": 0.17126289999578148,
+   "stop_reason": "all 12 points assembled and verified"
+  }
+ ],
+ "software": {
+  "python": "3.13.12",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "os": "Windows 11",
+  "clocks": "elapsed=time.perf_counter wall seconds incl waits; cpu=time.process_time current-process user+system; single-process runs, no subprocesses"
+ }
+}

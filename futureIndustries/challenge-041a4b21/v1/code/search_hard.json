@@ -1,0 +1,124 @@
+[
+ {
+  "instance_id": "short-low",
+  "budget": 12000,
+  "order": 1,
+  "permutation": [
+   "h0",
+   "h1",
+   "h3",
+   "h9",
+   "h6",
+   "h5",
+   "h7",
+   "h8",
+   "h2",
+   "h4"
+  ],
+  "steps": 1,
+  "group_shots": [
+   91,
+   93,
+   118
+  ],
+  "metrics": {
+   "ideal": 0.28207452105365616,
+   "trotter_mean": 0.2876126582072728,
+   "device_mean": 0.28573306642194196,
+   "group_means": [
+    0.12372524005281632,
+    0.11775688273195983,
+    0.04425094363716579
+   ],
+   "group_variances": [
+    0.017010919194220202,
+    0.019769059189883587,
+    0.026116531165875076
+   ],
+   "cost_per_shot": [
+    40,
+    44,
+    36
+   ],
+   "evolution_gate_counts": [
+    4,
+    6
+   ],
+   "trotter_bias": 0.005538137153616618,
+   "noise_bias": -0.0018795917853308142,
+   "total_bias": 0.003658545368285804,
+   "variance": 0.0006208302421859693,
+   "mse": 0.0006342151963977747,
+   "shots": 302,
+   "weighted_cost": 11980,
+   "total_evolution_gates": [
+    1208,
+    1812
+   ],
+   "basis_gates": 1108,
+   "preparation_units": 1208,
+   "readout_units": 1208
+  }
+ },
+ {
+  "instance_id": "middle",
+  "budget": 192000,
+  "order": 1,
+  "permutation": [
+   "h1",
+   "h3",
+   "h0",
+   "h6",
+   "h5",
+   "h9",
+   "h2",
+   "h8",
+   "h7",
+   "h4"
+  ],
+  "steps": 1,
+  "group_shots": [
+   1469,
+   1162,
+   2280
+  ],
+  "metrics": {
+   "ideal": 0.18380925623656347,
+   "trotter_mean": 0.18599479481026426,
+   "device_mean": 0.18261226466467942,
+   "group_means": [
+    0.06686151922970725,
+    0.09033407186412869,
+    0.025416673570843484
+   ],
+   "group_variances": [
+    0.018318153867928746,
+    0.012623095267353189,
+    0.03971532763068887
+   ],
+   "cost_per_shot": [
+    40,
+    44,
+    36
+   ],
+   "evolution_gate_counts": [
+    4,
+    6
+   ],
+   "trotter_bias": 0.002185538573700796,
+   "noise_bias": -0.0033825301455848444,
+   "total_bias": -0.0011969915718840485,
+   "variance": 4.0752064313176663e-05,
+   "mse": 4.2184853136338106e-05,
+   "shots": 4911,
+   "weighted_cost": 191968,
+   "total_evolution_gates": [
+    19644,
+    29466
+   ],
+   "basis_gates": 15172,
+   "preparation_units": 19644,
+   "readout_units": 19644
+  }
+ }
+]

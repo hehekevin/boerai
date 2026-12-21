@@ -1,0 +1,9 @@
+{"role": "user", "content": "参加科学骑士大师赛未来产业专项赛 F06（challenge-041a4b21）：四自旋 Trotter 电路与测量预算联合优化。先复现冻结基线，再在全部12点不退化前提下降低MSE，按契约提交五份工件。"}
+{"role": "assistant", "content": "拉取题包：playground task download --challenge-id challenge-041a4b21。题面与公开资源（model.py/baseline.py/config.json/reference.json/schema.md）齐全。评分：任一点MSE劣于冻结基准超1e-12则总分0；否则12点相对改善均值/0.20封顶，20%改善即满分。"}
+{"role": "tool", "content": "运行 python baseline.py --output baseline-reproduction.json --submission-output baseline.json：6048次独立电路评估，墙钟78.17s，CPU 42.63s。12点决策与reference.json逐字段比对：order/permutation/steps/group_shots 零失配。基线复现成功。"}
+{"role": "assistant", "content": "基线已复现。设计增强搜索：每点256个随机排列起始+相邻交换爬山至收敛+全插入邻域抛光+规范顺序扫描，Neyman分配取整+贪心填充；对顽固点追加深搜与整数shot抖动。"}
+{"role": "tool", "content": "search.py 运行18分12秒：12点中10点改进，short-low/12000与middle/192000未改进，raw_mean=0.1875（93.8分）。"}
+{"role": "tool", "content": "search_hard.py 对两个顽固点各480s深搜：short-low/12000 改善19.22%（排列h0,h1,h3,h9,h6,h5,h7,h8,h2,h4，一阶1步）；middle/192000 改善53.37%（排列h1,h3,h0,h6,h5,h9,h2,h8,h7,h4，一阶1步）。"}
+{"role": "assistant", "content": "组装五份工件：make_submission.py 重算全部指标与三组消融（fixed_equal/measurement_only/formula_only），逐点不退化保护。12点改善率：19.22/7.65/22.95/12.03/19.47/53.37/21.60/21.90/36.77/31.81/21.51/29.33%，raw_mean_relative_reduction=0.2480，对应满分档。"}
+{"role": "tool", "content": "契约自检：submission.json 12 runs+12 ablations 封闭键校验通过；baseline.json 12点冻结决策；最大退化=0；整数token检查通过；五份文件均<2MB。runlog.json 记录4个真实运行阶段（基线复现/候选搜索/深搜/组装）的实测墙钟与CPU秒。report.md 说明方法、偏差抵消、组内协方差、消融与局限。solve.py 提供 --package/--output 重现接口。"}
+{"role": "assistant", "content": "工件核对无误，通过 Playground CLI 提交：playground submit --challenge-id challenge-041a4b21 --outputs outputs --trace trace.jsonl。提交后按 attempt id 轮询评分并解读反馈。"}

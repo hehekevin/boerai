@@ -1,0 +1,173 @@
+{
+  "schema_version": "trotter-v1",
+  "n_qubits": 4,
+  "hamiltonian": [
+    {
+      "id": "h0",
+      "pauli": "XIII",
+      "coefficient": 0.73
+    },
+    {
+      "id": "h1",
+      "pauli": "IXII",
+      "coefficient": -0.51
+    },
+    {
+      "id": "h2",
+      "pauli": "IIXI",
+      "coefficient": 0.42
+    },
+    {
+      "id": "h3",
+      "pauli": "ZZII",
+      "coefficient": 0.91
+    },
+    {
+      "id": "h4",
+      "pauli": "IZZI",
+      "coefficient": -0.67
+    },
+    {
+      "id": "h5",
+      "pauli": "IIZZ",
+      "coefficient": 0.58
+    },
+    {
+      "id": "h6",
+      "pauli": "IIIY",
+      "coefficient": 0.63
+    },
+    {
+      "id": "h7",
+      "pauli": "IYYI",
+      "coefficient": 0.47
+    },
+    {
+      "id": "h8",
+      "pauli": "IYZI",
+      "coefficient": -0.39
+    },
+    {
+      "id": "h9",
+      "pauli": "IIXZ",
+      "coefficient": 0.54
+    }
+  ],
+  "groups": [
+    {
+      "id": "X",
+      "terms": {
+        "XIII": 0.15,
+        "IXII": -0.12,
+        "XXII": 0.08,
+        "IIXI": 0.07
+      }
+    },
+    {
+      "id": "Y",
+      "terms": {
+        "IIIY": 0.16,
+        "YIIY": 0.08
+      }
+    },
+    {
+      "id": "Z",
+      "terms": {
+        "ZZII": 0.14,
+        "IZZI": 0.1,
+        "IIZZ": -0.06,
+        "ZIII": 0.04
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "short-low",
+      "time": 0.8,
+      "theta": [
+        0.3,
+        1.1,
+        0.7,
+        1.4
+      ],
+      "phi": [
+        0.2,
+        -0.4,
+        0.6,
+        -0.2
+      ],
+      "p1": 0.0002,
+      "p2": 0.0015
+    },
+    {
+      "id": "middle",
+      "time": 1.2,
+      "theta": [
+        1.2,
+        0.4,
+        1.5,
+        0.8
+      ],
+      "phi": [
+        -0.7,
+        0.3,
+        0.1,
+        0.5
+      ],
+      "p1": 0.0005,
+      "p2": 0.002
+    },
+    {
+      "id": "long-support",
+      "time": 1.6,
+      "theta": [
+        0.8,
+        1.6,
+        0.5,
+        1.1
+      ],
+      "phi": [
+        0.4,
+        0.8,
+        -0.3,
+        0.7
+      ],
+      "p1": 0.0003,
+      "p2": 0.003
+    },
+    {
+      "id": "long-noisy",
+      "time": 2.0,
+      "theta": [
+        1.4,
+        0.6,
+        1.0,
+        0.3
+      ],
+      "phi": [
+        -0.5,
+        0.2,
+        0.9,
+        -0.6
+      ],
+      "p1": 0.001,
+      "p2": 0.004
+    }
+  ],
+  "budgets": [
+    12000,
+    48000,
+    192000
+  ],
+  "step_min": 1,
+  "step_max": 12,
+  "baseline_seeds": [
+    17,
+    29,
+    43
+  ],
+  "baseline_adjacent_passes": 1,
+  "baseline_random_seed": 101,
+  "baseline_random_permutations": 32,
+  "note": "Each supported qubit undergoes independent local depolarization. Half-step gates are counted separately. Costs are given in device-time units."
+}
