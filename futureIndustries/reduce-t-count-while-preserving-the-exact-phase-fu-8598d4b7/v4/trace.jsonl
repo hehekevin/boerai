@@ -1,0 +1,13 @@
+{"role": "user", "content": "继续推进 F05（reduce-t-count-while-preserving-the-exact-phase-fu-8598d4b7），今天做一轮优化并提交。当前官方分数 40.2485。"}
+{"role": "assistant", "content": "先确认哪个文件是 last-submitted。检查发现 work/F05/submission.py 是旧 v1 版（带 Ktab[p]+Ktab[q]!=K 过滤），而真正已提交的 outputs/submission.py（v3）已移除该过滤。前半段基于旧版的实验作废，改在 v3 真基线上重做。"}
+{"role": "tool", "content": "grep 结果：submission.py 第 444/503/545/601 行有 K-sum 过滤；outputs/submission.py 无该过滤，solve_case 预算为 separate 0.45 / fragment 0.20 / coset 0.25。v3 dev 基线 = 45.2696（c03 R=69 vs K=62，c05 R=187 vs K=116）。"}
+{"role": "assistant", "content": "定位失分根因：solve_pair_separate 在映射前把 case 的孤立掩码预先划分成两组，只采样 31 种，而 C(40,16)≈6.3e10。给 120 秒仍失败，说明是枚举覆盖问题而非时间预算。突破口：find_map_subset 允许 |S|>=|P| 且自选像，实测 find_map_subset(P.masks, all_odd) 在 0.0s 返回 LM。"}
+{"role": "tool", "content": "两阶段验证 s50：stage1 nc_toff_4 -> all_odd True 0.00s；rem 24 need 24；stage2 vbe_adder_3 True 0.00s；clifford_fix True，coeffs 等价 True，R=38=K。"}
+{"role": "assistant", "content": "实现 solve_pair_subset：stage1 lmA=find_map_subset(A.masks, odd)，stage2 lmB=find_map_subset(B.masks, odd-images(lmA))，transport 两侧 decomp 后过 clifford_fix + coeffs 校验。结构更丰富的一侧先映射（大 XOR 分量作锚点）。同时发现合成集生成器 gen_synth.py 有 bug：embed() 每次重抽随机位排列，masks 与 decomp 落在不同比特位置，生成的例子不是合法 GL 像。新建 gen_synth2.py 修正（每原语一个排列共用），产出 synth_fixed.json 18 例全部合法。"}
+{"role": "tool", "content": "v3 在 synth_fixed 上基线 44.2560。v7 初版 dev 仍 45.2696，c05 未改善。"}
+{"role": "assistant", "content": "插桩发现热态降速陷阱：同一个 gf_2pow6 映射在冷进程 2.7s 完成，批量跑到第 6 例时需 10.4s（cache/allocator/时钟效应），而固定 3-4s 上限把所有尝试都截断了。改为最优候选拿 60% 预算 + 重启梯度 (4,12,30)s，首候选直接给满 slice。"}
+{"role": "tool", "content": "热态复测 c05：warm ok True used 10.6s R=116=K。dev 全批 v7d = 48.75（c05 满分），c03 仍 R=69。"}
+{"role": "assistant", "content": "再加 solve_pair_exact 快速通道：当 sig(P)+sig(Q)==sig(case) 时孤立点归属被唯一确定（一侧 nIso=0），无需枚举划分。但 c03 仍失败，插桩显示 barenco(28 全孤立) -> 28 孤立像无 XOR 锚点，MRV 盲搜 10s 超时；而 csla(62 含 4 个大分量) -> 目标 0.0s 成功。改为先映射含大分量的一侧。"}
+{"role": "tool", "content": "v7h dev_check 官方口径：score 50.0，c00 77/77、c01 75/75、c02 37/37、c03 62/62、c04 39/39、c05 116/116，全部 case_score=50。相对 v3 的 45.2696 提升 +10.45%。"}
+{"role": "tool", "content": "回归验证：synth3 6 例 v3=55.7540 / v7=55.7540（持平）；synth_fixed 18 例 v3=44.2560 / v7=45.2050（+2.14%）。三批均无退步。"}
+{"role": "assistant", "content": "三批全部确认无退步，dev 集打到满分。提交 F05 v7，归档到 boerai/futureIndustries/reduce-t-count-while-preserving-the-exact-phase-fu-8598d4b7/v4/。"}

@@ -1,0 +1,56 @@
+{
+  "version": "3.0.0",
+  "split": "development",
+  "validity": true,
+  "score": 50.0,
+  "cases": [
+    {
+      "id": "c00",
+      "equivalent": true,
+      "original_t_count": 150,
+      "calibration_t_count": 77,
+      "candidate_t_count": 77,
+      "case_score": 50
+    },
+    {
+      "id": "c01",
+      "equivalent": true,
+      "original_t_count": 93,
+      "calibration_t_count": 75,
+      "candidate_t_count": 75,
+      "case_score": 50
+    },
+    {
+      "id": "c02",
+      "equivalent": true,
+      "original_t_count": 47,
+      "calibration_t_count": 37,
+      "candidate_t_count": 37,
+      "case_score": 50
+    },
+    {
+      "id": "c03",
+      "equivalent": true,
+      "original_t_count": 90,
+      "calibration_t_count": 62,
+      "candidate_t_count": 62,
+      "case_score": 50
+    },
+    {
+      "id": "c04",
+      "equivalent": true,
+      "original_t_count": 62,
+      "calibration_t_count": 39,
+      "candidate_t_count": 39,
+      "case_score": 50
+    },
+    {
+      "id": "c05",
+      "equivalent": true,
+      "original_t_count": 218,
+      "calibration_t_count": 116,
+      "candidate_t_count": 116,
+      "case_score": 50
+    }
+  ]
+}
