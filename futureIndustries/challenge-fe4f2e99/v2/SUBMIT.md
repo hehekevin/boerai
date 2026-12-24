@@ -1,12 +1,12 @@
 # F08 challenge-fe4f2e99 · v2
 
 - 提交时间：2026-12-24 19:27 (+08)
-- Attempt ID：**180248**（status=scoring）
+- Attempt ID：**180248**（status=**scored**）
 - 配额：future-industries-fusion 窗口 12/23 16:00Z–12/24 16:00Z，used=1/limit=1
 - bundle SHA256：1d46ab3e9a130306c591630017467f56df056c12c71cce6efc47d5e16698eb64
 - bundle bytes：241060
 - **本地官方 public 自检：reward=0.041698768**（v1 官方 0.0385628 → 预期 **+8.13%**）
-- 官方得分：待出分回填
+- **官方得分：4.16709 / 100**（v1 = 3.85628 → **+8.06%**；本地自检预测 +8.13%，误差 0.07pp）
 
 ## 变更（v1 → v2）
 v1 = fix5 几何修复产物；v2 = **fix8 真实收益坐标下降**产物。
