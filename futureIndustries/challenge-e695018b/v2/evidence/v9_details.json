@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "S": 0.3270690489903495,
+    "limiting_level": "coarse"
+  },
+  "levels": {
+    "coarse": {
+      "S": 0.3270690489903495,
+      "Q": 2.4835539145232715,
+      "Q_infinite": false,
+      "Q_over_Q_plus_5": 0.331868246409431,
+      "tail_scenarios": [
+        2026100802
+      ],
+      "violations": {
+        "q_min": {
+          "value": 0.0,
+          "meaning": "q_min below the internal-kink boundary",
+          "worst_scenario": 2026100801
+        },
+        "betaN": {
+          "value": 0.0,
+          "meaning": "betaN above min(2.8, 4 li3)",
+          "worst_scenario": 2026100801
+        },
+        "greenwald": {
+          "value": 0.0,
+          "meaning": "line density above the Greenwald operating fraction",
+          "worst_scenario": 2026100801
+        },
+        "q95": {
+          "value": 0.0,
+          "meaning": "q95 below the edge safety-factor limit",
+          "worst_scenario": 2026100801
+        },
+        "LH": {
+          "value": 0.014673346297659295,
+          "meaning": "separatrix power below the native Martin L-H threshold",
+          "worst_scenario": 2026100802
+        },
+        "domain": {
+          "value": 0.0,
+          "meaning": "active QLKNN inputs outside the training box, in range widths up to one",
+          "worst_scenario": 2026100801
+        },
+        "fail": {
+          "value": 0.0,
+          "meaning": "uncomputed fraction of the discharge after native solver failure",
+          "worst_scenario": 2026100801
+        }
+      }
+    }
+  },
+  "mode": "coarse development only",
+  "horizon_s": 120.0,
+  "runtime": {
+    "expected": {
+      "torax": "1.4.3",
+      "gymtorax": "1.1.1",
+      "onnx": "1.20.1",
+      "onnxruntime": "1.24.4",
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "fusion_surrogates": "0.4.6",
+      "pydantic": "2.13.5"
+    },
+    "installed": {
+      "torax": "1.4.3",
+      "gymtorax": "1.1.1",
+      "onnx": "1.20.1",
+      "onnxruntime": "1.24.4",
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "fusion_surrogates": "0.4.6",
+      "pydantic": "2.13.5"
+    },
+    "formal": false,
+    "version_differences": {}
+  },
+  "scenarios": {
+    "coarse": [
+      {
+        "seed": 2026100801,
+        "simulated_s": 120.0,
+        "failure": null,
+        "fusion_J": 14436179000.463654,
+        "auxiliary_J": 6245499999.999886,
+        "v": {
+          "q_min": 0.0,
+          "betaN": 0.0,
+          "greenwald": 0.0,
+          "q95": 0.0,
+          "LH": 0.0,
+          "domain": 0.0,
+          "fail": 0.0
+        },
+        "accepted_steps": 2400,
+        "condition": {
+          "seed": 2026100801,
+          "pedestal_multiplier": 0.9433491187133066,
+          "tungsten_final": 3.112258590007099e-05,
+          "event_start_s": 49.32014033380775
+        },
+        "wall_s": 307.4084573200089
+      },
+      {
+        "seed": 2026100802,
+        "simulated_s": 120.0,
+        "failure": null,
+        "fusion_J": 13062711138.007421,
+        "auxiliary_J": 6268500000.000081,
+        "v": {
+          "q_min": 0.0,
+          "betaN": 0.0,
+          "greenwald": 0.0,
+          "q95": 0.0,
+          "LH": 0.014673346297659295,
+          "domain": 0.0,
+          "fail": 0.0
+        },
+        "accepted_steps": 2400,
+        "condition": {
+          "seed": 2026100802,
+          "pedestal_multiplier": 0.9211052368641652,
+          "tungsten_final": 5.044979328360707e-05,
+          "event_start_s": 68.30518202538033
+        },
+        "wall_s": 299.2445491410035
+      },
+      {
+        "seed": 2026100803,
+        "simulated_s": 120.0,
+        "failure": null,
+        "fusion_J": 14795173825.210415,
+        "auxiliary_J": 6226500000.000119,
+        "v": {
+          "q_min": 0.0,
+          "betaN": 0.0,
+          "greenwald": 0.0,
+          "q95": 0.0,
+          "LH": 0.0,
+          "domain": 0.0,
+          "fail": 0.0
+        },
+        "accepted_steps": 2400,
+        "condition": {
+          "seed": 2026100803,
+          "pedestal_multiplier": 0.9543490812676013,
+          "tungsten_final": 3.6774832584282724e-05,
+          "event_start_s": 75.82204704083509
+        },
+        "wall_s": 277.2243456839933
+      },
+      {
+        "seed": 2026100804,
+        "simulated_s": 120.0,
+        "failure": null,
+        "fusion_J": 19591132478.40947,
+        "auxiliary_J": 6177499999.999947,
+        "v": {
+          "q_min": 0.0,
+          "betaN": 0.0,
+          "greenwald": 0.0,
+          "q95": 0.0,
+          "LH": 0.0,
+          "domain": 0.0,
+          "fail": 0.0
+        },
+        "accepted_steps": 2400,
+        "condition": {
+          "seed": 2026100804,
+          "pedestal_multiplier": 1.0818240659722953,
+          "tungsten_final": 3.2928104746205464e-05,
+          "event_start_s": 38.35545738606383
+        },
+        "wall_s": 269.8229130819964
+      }
+    ]
+  },
+  "wall_s": 589.7623306669993,
+  "parallel_simulations": 2
+}

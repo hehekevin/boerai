@@ -1,0 +1,5 @@
+start obj=0.1157 verified=6.9
+it3 obj=0.1410 verified=7.0 step=1.50 t=1399s
+NEW BEST verified=7.0
+it6 obj=0.1427 verified=7.0 step=0.90 t=2731s
+FINAL best_verified=7.0
