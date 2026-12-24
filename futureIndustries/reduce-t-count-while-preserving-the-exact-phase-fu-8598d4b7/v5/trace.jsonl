@@ -1,0 +1,10 @@
+{"role": "user", "content": "F05 v4（attempt 180387）已提交，继续优化并确认无退步。"}
+{"role": "assistant", "content": "先查 v4 出分：180387 scored = 41.9377，相对 v3 的 40.2485 提升 +4.20%。方向确认有效。接着攻剩余未达 K 的合成例。"}
+{"role": "tool", "content": "诊断 synth_fixed 剩余例：v10/v11/v12（barenco_toff_4 + csla_mux_3）与 v40/v41/v42（gf_2pow5 + barenco_toff_5）都是共享掩码型，|P|+|Q|=B 但 |union|<B（v10 shared=3，v40 shared=6），单一全局 GL 映射结构上不可能（union 的 XOR 图是单个大分量 87/149，而 case 是 [19,18,18,7,...]）。"}
+{"role": "assistant", "content": "改测 solve_pair_exact 通道单独跑这些例（给足 30s）。"}
+{"role": "tool", "content": "v10 exact True 6.4s R=62=K；v11 True 6.6s R=62；v12 True 9.4s R=62；v40 True 10.3s R=92=K；v41 True 17.6s R=92；v42 True 18.7s R=92。全部可满分，只是批内预算被前面挤占。"}
+{"role": "assistant", "content": "尝试提高 exact 预算到 min(45, total*0.70) 并把 subset 提到 0.55（v7i）。"}
+{"role": "tool", "content": "v7i synth_fixed = 45.0728，低于 v7h 的 45.2050：v10/v11 拿到满分，但 v20 R=75→83、v22 R=75→80 退步，净亏。说明单纯加预算会抢占其他求解器必需的时间。"}
+{"role": "assistant", "content": "回退预算到 v7h 水平，改为加零成本预筛：solve_pair_exact 先收集所有签名匹配且孤立点划分被强制（一侧 nIso=0）的候选对，plan 为空立即返回 None，不消耗任何 slice。这样不会把预算烧在永远完不成的对上。"}
+{"role": "tool", "content": "v7j 三批回归：dev 50.0（c00..c05 全部 case_score=50）、synth3 55.7540（与 v3 持平）、synth_fixed 45.2050（与 v7h 同分，v3 为 44.2560）。三批均无退步，且相比 v7h 多了预筛保护，隐藏批上更稳。"}
+{"role": "assistant", "content": "提交 v5（带预筛保护），归档 v5 目录。"}

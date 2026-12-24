@@ -1,7 +1,8 @@
 # F05 v4 — 精确等价降 T 门（dev 集满分）
 
 - **challenge**: reduce-t-count-while-preserving-the-exact-phase-fu-8598d4b7
-- **attempt**: 180387
+- **attempt**: 180387（status=**scored**）
+- **官方得分**: **41.9377 / 100**（v3 = 40.2485 → **+4.20%**）
 - **提交时间**: 2026-12-24 21:47 +08:00
 - **bundle SHA256**: 38a314c98f6c1892ee6fcfb191d5a014ba786726bfe6bf4cfb2da449d09f48fe
 - **bundle bytes**: 131492
@@ -99,9 +100,13 @@ masks 与 decomp 落在**不同比特位置** → 生成的实例根本不是任
 - `evidence/*.json` — 六份 dev_check 原始输出（v3/v4 × 三批）
 - `trace.jsonl` — 13 事件，`playground trace validate` → valid:true
 
-## 七、待办
+## 七、出分回填（2026-12-24 22:00）
 
-- 等 180387 出分，回填本文件并 push。
+attempt 180387 已 scored = **41.9377**，相对 v3 的 40.2485 **+4.20%**。
+本地 dev 集预测 +10.45%，官方实际 +4.20% —— 隐藏批中"精确签名匹配 +
+强制划分"型实例占比低于 dev 集，但方向确认有效。
+
+## 八、待办
 - 剩余未达 K 的合成例（v10/v11/v12、v40/v41/v42）属**共享掩码**型
   （|P|+|Q|=B 但 |union|<B），需单一全局 GL 映射，本轮实测该路径全部失败，
   是下一轮的方向。
