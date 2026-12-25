@@ -1,0 +1,119 @@
+{
+ "0": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.0833333333333333,
+  "mean_seconds": 1.762902816666666,
+  "mean_prep": 0.3616223670000003,
+  "mean_strategy_cpu": 0.16102937766666578,
+  "prep_per_round": 0.3338052618461541,
+  "marginal_round_cost": 0.4238052618461541,
+  "r_gain_per_round_removed": 0.24040194265926357,
+  "rounds_hist": {
+   "1": 11,
+   "2": 1
+  }
+ },
+ "1": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.0,
+  "mean_seconds": 1.0161551878333381,
+  "mean_prep": 0.22135736183333776,
+  "mean_strategy_cpu": 0.08843122866666715,
+  "prep_per_round": 0.22135736183333776,
+  "marginal_round_cost": 0.31135736183333773,
+  "r_gain_per_round_removed": 0.30640729443818393,
+  "rounds_hist": {
+   "1": 12
+  }
+ },
+ "2": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.0833333333333333,
+  "mean_seconds": 0.950117296583335,
+  "mean_prep": 0.17386217041667132,
+  "mean_strategy_cpu": 0.06725274749999717,
+  "prep_per_round": 0.1604881573076966,
+  "marginal_round_cost": 0.2504881573076966,
+  "r_gain_per_round_removed": 0.2636391929801335,
+  "rounds_hist": {
+   "1": 11,
+   "2": 1
+  }
+ },
+ "3": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.3333333333333333,
+  "mean_seconds": 0.8899718491651908,
+  "mean_prep": 0.20418200724999971,
+  "mean_strategy_cpu": 0.08612443799999998,
+  "prep_per_round": 0.1531365054374998,
+  "marginal_round_cost": 0.18541816238927308,
+  "r_gain_per_round_removed": 0.20834160379701738,
+  "rounds_hist": {
+   "1": 8,
+   "2": 4
+  }
+ },
+ "4": {
+  "n_ok": 10,
+  "n": 12,
+  "mean_rounds": 1.0,
+  "mean_seconds": 1.5158265229999963,
+  "mean_prep": 0.19159710650000078,
+  "mean_strategy_cpu": 0.0738586516999959,
+  "prep_per_round": 0.19159710650000078,
+  "marginal_round_cost": 0.2815971065000008,
+  "r_gain_per_round_removed": 0.18577132820099196,
+  "rounds_hist": {
+   "1": 10
+  }
+ },
+ "5": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 0.9166666666666666,
+  "mean_seconds": 0.9206363175833303,
+  "mean_prep": 0.1270450468333332,
+  "mean_strategy_cpu": 0.04702394274999714,
+  "prep_per_round": 0.13859459654545442,
+  "marginal_round_cost": 0.22859459654545441,
+  "r_gain_per_round_removed": 0.24830065051693276,
+  "rounds_hist": {
+   "0": 1,
+   "1": 11
+  }
+ },
+ "6": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.0833333333333333,
+  "mean_seconds": 0.8528404853333379,
+  "mean_prep": 0.10615675416666903,
+  "mean_strategy_cpu": 0.04372243516666904,
+  "prep_per_round": 0.09799085000000218,
+  "marginal_round_cost": 0.18799085000000218,
+  "r_gain_per_round_removed": 0.22042908754094245,
+  "rounds_hist": {
+   "1": 11,
+   "2": 1
+  }
+ },
+ "7": {
+  "n_ok": 12,
+  "n": 12,
+  "mean_rounds": 1.0,
+  "mean_seconds": 0.7372768317611372,
+  "mean_prep": 0.11099669341666878,
+  "mean_strategy_cpu": 0.04403074133333481,
+  "prep_per_round": 0.11099669341666878,
+  "marginal_round_cost": 0.14441878925556895,
+  "r_gain_per_round_removed": 0.19588136102228385,
+  "rounds_hist": {
+   "1": 12
+  }
+ }
+}
