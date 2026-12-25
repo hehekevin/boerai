@@ -1,0 +1,17 @@
+{"role": "user", "content": "F09 燃烧等离子体增益控制：提交 controller.onnx（observation[1,25]+state[1,64] -> command[1,6]+next_state[1,64]），最大化 S=Q/(Q+5)/(1+sum(v))，取 100/200 网格较低分，七项物理约束，每天 1 次正式提交。"}
+{"role": "assistant", "content": "通读 task.md、eval.py、plant.py、interface.py、case.json 与 export_controller.py 示例。确定手工 ONNX 构图路线（opset18，无 torch 依赖）：规则反馈控制 + 记忆槽存事件标志/时间/qmin 滤波/辐射基线(MW)/fgw 滤波。"}
+{"role": "tool", "content": "在 Bohrium 节点建 venv：TORAX 1.4.3 + Gym-TORAX 1.1.1 + jax 0.11.2 + onnx 1.20.1 + onnxruntime 1.24.4 + fusion-surrogates 0.4.6。跑通官方 eval.py，nominal 基线 S=0.0319（场景2 塌缩，domain 违反）。"}
+{"role": "assistant", "content": "v1 控制器：Ip 恒 10.5MA、NBI 33MW、EC 按 qmin 反馈、供气斜坡。修复 ONNX 连环错误：Clip 用输入传界（opset>=11）、Concat 同秩 [1,1] 常量、initializer 名称去重、shape_inference 静态形状。"}
+{"role": "tool", "content": "v1 四场景评估：场景2 在 t~75/95 塌缩（domain 7.55/4.72），根因是 t>70 后 NBI 降功率遇钨辐射事件。另修复记忆越界：state[3] 存辐射基线用了 W 量纲(400000>100)，改存 MW；首步基线为 0 导致除零，用 Where(t<0.5) 保护。"}
+{"role": "assistant", "content": "v2 事件响应供气 +0.65e22 过猛引入 greenwald 违反 1.17-1.25；v3 降为 +0.25e22 加 fgw 硬保护仍有场景塌缩。v4 定稿：NBI 全程保 33MW（仅 t>85 无事件且 fgw<0.72 且 qmin>1.10 才降 26），事件供气 +0.15e22 且 fgw>0.78 硬砍到 0.2e22，钨事件检测 ratio>1.35 锁定 30s。"}
+{"role": "tool", "content": "本地 121 步回放全通过：next_state 全部在 [-100,100]，命令有限。validate_model OK：91 节点、6260 字节（远低于 512 节点/4MiB 限制）。"}
+{"role": "tool", "content": "节点四场景 coarse 评估 v4：S=0.3051/0.2964/0.3086/0.3626，Q=2.195/2.106/2.232/2.845，violations 全空。reward.json: reward=0.3192104497596446, valid=true, feasible=true, evaluator_error=false。"}
+{"role": "assistant", "content": "v4 相对 nominal 基线 0.0319 提升 10 倍，四场景全部 feasible。提交 controller_v4.onnx 作为 v1 版本，归档至 boerai/futureIndustries/challenge-e695018b/v1。后续优化方向：提高 Q（当前 2.2-2.8 限制 S 上限约 0.36），需在 200 网格复核不掉分。"}
+{"role": "user", "content": "继续优化 F09：v10（gas_drop=0.22e22）已拿到官方 35.3575。在此基础上找真实增量，本地自检通过才用聚变组配额。"}
+{"role": "assistant", "content": "v10 的剩余问题定位在 L-H 守卫：`lh_crit = Less(mhat, 1.06)` 是**单点无记忆**判据。m_hat = P_SOL/P_LH 在阈值附近抖动时，gas_cmd 会在 0.1e22 与正常值之间反复切换（颤振），既压不住密度又损失聚变功率。改法是把它换成**带滞回的锁存**：低于 trig 触发、高于 rel 才释放，中间保持上一拍状态。"}
+{"role": "tool", "content": "新建 build_controller_v16..v25，全部由 v10 派生。ONNX 图内用 state slot 7 存锁存位：latch_on = Or(lh_crit, And(latch_prev, Not(lh_rel)))，并把 latch_f 追加进 s0_6 的 Concat、把 tailstart7 改成 tailstart8（否则锁存不持久化）。全部构建 OK：127 节点 / 8448 字节 / opset18，输入输出契约与 v10 完全一致（observation[1,25], state[1,64] -> command[1,6], next_state[1,64]）。"}
+{"role": "tool", "content": "官方 eval.py coarse 4 场景实测：v16(trig 1.06/rel 1.22/floor 0.10) 与 v17/v18 **净退步** —— 锁存被噪声代理误触发，把本来无违反的健康场景 01 也压了，mean P_fus 122.2→113.2 MW（−7.4%）、Q 2.344→2.189。据此把触发阈值往下压：v19(1.00)→v20(1.00/1.20)→v21(0.98)→v22(0.96)。"}
+{"role": "tool", "content": "v22（trig mhat<0.96 / rel mhat>1.14 / floor 0.05e22）官方自检 S=0.33024311577670373，v10=0.3287534640007653，**+0.453%**。继续降到 v23(0.94) 反而回落到 0.32802，v24/v25 更低 —— 拐点确认在 0.96，已 kill 后续变体省算力。"}
+{"role": "assistant", "content": "逐项核对 v22 的提交前自检清单：q_min=0、betaN=0、greenwald=0、q95=0、domain=0、fail=0，仅 LH=0.025296（v10 为 0.021103，同一量级，都集中在场景 2026100802 这一个尾部场景）。4 个场景全部 accepted_steps=2400、simulated_s=120.0、failure=None，没有求解器失败或提前终止。"}
+{"role": "tool", "content": "能量口径交叉验证：总聚变能 63.009→63.923 GJ（+1.451%），总辅助能 24.938→24.973 GJ（仅 +0.140%），Q 2.5266→2.5597。增益不是靠多烧辅助功率换来的。分场景看：01 Q 2.3441→2.4377、03 Q 2.4100→2.4575、04 完全不变（3.2584），只有尾部场景 02 Q 2.1032→2.0942 略降。"}
+{"role": "assistant", "content": "另外确认 gas_drop 峰值仍在 0.22：v14(0.19)=0.32796、v12(0.15)=0.32619、v15(0.10)=0.32518、v13(预切断)=0.31777 全部更差，所以 v22 保留 0.22 不动，唯一改动就是 L-H 锁存。上一轮本地预测 +2.99% 而官方实际 +6.36%（formal_count=32 覆盖更多种子），本地四场景是下采样、偏保守，方向一致即可提交。"}
